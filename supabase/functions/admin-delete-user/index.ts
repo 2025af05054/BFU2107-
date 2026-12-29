@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
-    const authToken = req.headers.get('Authorization')?.replace('Bearer ', '')
+    const authToken = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1]
     if (!authToken) {
       return new Response(
         JSON.stringify({ error: 'Missing authorization token' }),
@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     }
 
     const { data: { user }, error: authError } = await supabase.auth.getUser(authToken)
-    if (authError || !user) {
+    if (authError || !user || user.is_anonymous) {
       return new Response(
         JSON.stringify({ error: 'Invalid authorization token' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       .eq('role', 'admin')
       .maybeSingle()
 
-    if (roleError || !userRole) {
+    if (roleError || userRole?.role !== 'admin') {
       return new Response(
         JSON.stringify({ error: 'Admin access required' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
