@@ -1,0 +1,6 @@
+---
+name: jodhpur-profiles
+description: Enrich and review each queued Jodhpur manufacturer using public primary sources and build the directory workbook.
+---
+Read data/jodhpur/queue.json in id order, resuming from data/jodhpur/profiles.json. For each company separately, check the official contact page, company description and product pages. Match the domain to the manufacturer and confirm the location. Record only published business details. Never construct an email, phone or certification. Use the same immutable id and write {id,name,address,email,phone,website,products,description,categories,sources,checked}. Products and categories are arrays. Use category ids from categories.json, ISO dates and direct source links. Describe actual products in your own words. Preserve source-specific distinctions between factory, showroom and office. Update the file after each lead.
+Flag missing or conflicting contact information for review. Check for duplicate brands and repeated contacts. Run python3 scripts/jodhpur_directory.py and resolve validation errors before release. Review the workbook, profile pages, category filters, source URLs and enquiry handoff. Publish only when requested. Keep public listings separate from supplier accounts and never imply a company has joined, passed an audit or agreed to a sale.

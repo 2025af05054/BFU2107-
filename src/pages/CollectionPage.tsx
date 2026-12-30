@@ -115,6 +115,7 @@ export default function CollectionPage() {
             <p className="my-6 text-lg copy">{item.intro}</p>
             <a href="#brief" className="action inline-flex">Start an enquiry <ArrowDown size={18}/></a>
             <nav aria-label="Related collections" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              <Link to="/furniture/jodhpur/manufacturers" className="inline-link">Find Jodhpur manufacturers <ArrowUpRight size={16}/></Link>
               {collections.filter(c => c !== item).map(c => <Link key={c.path} to={c.path} className="inline-flex gap-1 items-center underline underline-offset-4">{c.title}<ArrowUpRight size={16}/></Link>)}
             </nav>
           </div>

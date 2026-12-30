@@ -1,0 +1,671 @@
+[
+  {
+    "id": 1,
+    "name": "Sohan Handicrafts",
+    "address": "B-183, 184, 185, Pal Shilp Gram, Jodhpur, Rajasthan 342014, India",
+    "email": "info@sohanhandicrafts.com",
+    "phone": "+91 9414029298",
+    "website": "https://www.sohanhandicrafts.com/",
+    "products": [
+      "Decorative trunks",
+      "Sideboards",
+      "Cabinets",
+      "Coffee tables",
+      "Side table sets",
+      "Benches",
+      "Stools",
+      "Chairs",
+      "Trays",
+      "Bedroom furniture"
+    ],
+    "description": "Sohan Handicrafts offers wooden furniture and decorative storage pieces, including trunk boxes and sideboards. Its catalogue also covers seating and tabletop accessories.",
+    "categories": [
+      "storage",
+      "seating",
+      "bedroom",
+      "woodcraft",
+      "decor"
+    ],
+    "sources": [
+      "https://www.sohanhandicrafts.com/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 2,
+    "name": "Appu Art and Handicrafts",
+    "address": "G30, Industrial Park, Boranada, Jodhpur, Rajasthan 342014, India",
+    "email": "info@appuartandhandicrafts.com",
+    "phone": "+91 9413077791",
+    "website": "https://appuartandhandicrafts.com/",
+    "products": [
+      "TV cabinets",
+      "Sideboards",
+      "Wooden cupboards",
+      "Wall shelves",
+      "Console tables",
+      "Coffee tables",
+      "Oval dining tables",
+      "Rectangular dining tables",
+      "Bar units",
+      "Sofas"
+    ],
+    "description": "Appu makes wooden furniture in Boranada. The range includes multi-door media cabinets, dining tables in several shapes and carved accent pieces.",
+    "categories": [
+      "storage",
+      "dining",
+      "seating",
+      "woodcraft"
+    ],
+    "sources": [
+      "https://appuartandhandicrafts.com/",
+      "https://appuartandhandicrafts.com/contact-us/",
+      "https://appuartandhandicrafts.com/catalogue/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 3,
+    "name": "Nakoda Exports",
+    "address": "F-140, Street Number 4, MIA 2nd Phase, Basni, Jodhpur, Rajasthan 342005, India",
+    "email": "siddharth@nakodaexports.in",
+    "phone": "+91 7426860531",
+    "website": "https://nakodaexports.in/",
+    "products": [
+      "Dining tables",
+      "Side tables",
+      "Cabinets",
+      "Sideboards",
+      "Wardrobes"
+    ],
+    "description": "Nakoda specialises in handcrafted mango wood furniture for bulk buyers. Its Basni operation also works with iron and offers dining and storage collections.",
+    "categories": [
+      "dining",
+      "storage",
+      "bedroom"
+    ],
+    "sources": [
+      "https://nakodaexports.in/",
+      "https://nakodaexports.in/contact-us/",
+      "https://nakodaexports.in/almirah/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 4,
+    "name": "Amit Art Exports",
+    "address": "Khasra No. 58/27, near Sangariya Industries Area, Tanawada, Jodhpur, Rajasthan 342802, India",
+    "email": "info@amitartexports.com",
+    "phone": "+91 7232084601",
+    "website": "https://www.amitartexports.com/",
+    "products": [
+      "Dining tables",
+      "Chairs",
+      "Stools",
+      "Coffee tables",
+      "Side tables",
+      "Cabinets",
+      "Sideboards",
+      "Media consoles",
+      "Platform beds",
+      "Bedside tables"
+    ],
+    "description": "Amit Art Exports develops custom solid wood and metal furniture. Its industrial designs pair mango or acacia wood with powder-coated iron frames.",
+    "categories": [
+      "dining",
+      "industrial",
+      "bedroom",
+      "storage",
+      "seating"
+    ],
+    "sources": [
+      "https://www.amitartexports.com/",
+      "https://amitartexports.com/contact.php",
+      "https://amitartexports.com/wholesale.php"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 5,
+    "name": "Pearl Art Exports",
+    "address": "E 371, Marudhar Industrial Area, Road No. 6, Basni 2nd Phase, Jodhpur, Rajasthan 342005, India",
+    "email": "info@pearlartexports.com",
+    "phone": "+91 9672177000",
+    "website": "https://www.pearlartexports.com/",
+    "products": [
+      "Beds",
+      "Pedestal tables",
+      "Coffee tables",
+      "Dining tables",
+      "Cabinets",
+      "Chairs",
+      "Wooden bowls",
+      "Serving trays",
+      "Mirrors",
+      "Pet beds"
+    ],
+    "description": "Pearl develops furniture from buyer drawings and offers sample orders and mixed-container shipments. Its range spans bedroom furniture, accent tables and smaller wooden accessories.",
+    "categories": [
+      "bedroom",
+      "dining",
+      "storage",
+      "seating",
+      "woodcraft",
+      "decor"
+    ],
+    "sources": [
+      "https://www.pearlartexports.com/",
+      "https://www.pearlartexports.com/contact",
+      "https://www.pearlartexports.com/custom-manufacturing"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 6,
+    "name": "Shree Nemi Art Export",
+    "address": "G-764, 4th Phase, Boranada Industrial Area, Boranada, Jodhpur, Rajasthan 342012, India",
+    "email": "sales.shreenemiartexport@gmail.com",
+    "phone": "",
+    "website": "https://www.shreenemiartexports.com/",
+    "products": [
+      "Wooden beds",
+      "Wardrobes",
+      "Mirrors",
+      "Chest of drawers",
+      "Sideboards",
+      "TV cabinets",
+      "Bar cabinets",
+      "Dining tables",
+      "Bar stools",
+      "Study tables"
+    ],
+    "description": "Shree Nemi Art Export lists wooden bedroom furniture and storage pieces alongside furniture combining sheesham wood and iron latticework.",
+    "categories": [
+      "bedroom",
+      "storage",
+      "dining",
+      "seating",
+      "industrial"
+    ],
+    "sources": [
+      "https://www.shreenemiartexports.com/",
+      "https://www.shreenemiartexports.com/sheesham-iron-jali-furniture-.html",
+      "https://www.shreenemiartexports.com/wooden-bar-cabinet-2532323.html"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 7,
+    "name": "Indicraft",
+    "address": "Ward numbers 42 and 43, near Bhrami Petrol Pump, Tanwara, Jodhpur, Rajasthan 342013, India",
+    "email": "vivek@indicraft.co.in",
+    "phone": "+91 8130280813",
+    "website": "https://indicraft.co.in/",
+    "products": [
+      "Industrial tables",
+      "Dining tables",
+      "Chairs",
+      "Sofas",
+      "Wardrobes",
+      "Lamps",
+      "Mirrors"
+    ],
+    "description": "Indicraft manufactures and finishes industrial and contemporary furniture in Jodhpur. The catalogue also includes lighting and glass accessories.",
+    "categories": [
+      "industrial",
+      "dining",
+      "seating",
+      "storage",
+      "decor"
+    ],
+    "sources": [
+      "https://indicraft.co.in/",
+      "https://www.indicraft.co.in/index.php?route=Contact-Us",
+      "https://www.indicraft.co.in/index.php?route=Our-Story"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 8,
+    "name": "Arihant Art Exim",
+    "address": "E-181, Agro Food Park, RIICO Industrial Area, Boranada, Jodhpur, Rajasthan 342012, India",
+    "email": "info@arihantart.com",
+    "phone": "+91 9799902188",
+    "website": "https://www.arihantart.com/",
+    "products": [
+      "Coffee tables",
+      "Dining tables",
+      "Dining chairs",
+      "Lounge chairs",
+      "Accent chairs",
+      "Benches",
+      "Stools",
+      "Sofas",
+      "Cabinets",
+      "Shelves"
+    ],
+    "description": "Arihant Art Exim offers custom furniture in solid wood, metal and stone. Its Boranada team develops pieces from buyer sketches, sizes and reference photographs.",
+    "categories": [
+      "industrial",
+      "seating",
+      "dining",
+      "storage"
+    ],
+    "sources": [
+      "https://www.arihantart.com/",
+      "https://www.arihantart.com/contact.html",
+      "https://www.arihantart.com/about.html",
+      "https://www.arihantart.com/jodhpur/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 9,
+    "name": "Janki Udyog",
+    "address": "270, Ram Nagar, Jodhpur, Rajasthan 342008, India",
+    "email": "Jankiudyog@gmail.com",
+    "phone": "+91 8502017000",
+    "website": "https://jankiudyog.in/",
+    "products": [
+      "Sofas",
+      "Ottomans",
+      "Loft chairs",
+      "Dining tables",
+      "Benches",
+      "Sideboards",
+      "Consoles",
+      "Hardwood beds",
+      "Industrial trolleys",
+      "Vintage trunks"
+    ],
+    "description": "Janki Udyog combines leather and canvas upholstery with solid or reclaimed wood. Its catalogue includes upholstered seating, storage and industrial-style pieces.",
+    "categories": [
+      "upholstery",
+      "seating",
+      "storage",
+      "industrial",
+      "dining",
+      "bedroom"
+    ],
+    "sources": [
+      "https://jankiudyog.in/",
+      "https://jankiudyog.in/contact",
+      "https://jankiudyog.in/products"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 10,
+    "name": "Sunrise Art & Exports",
+    "address": "G-22, Boranada Industrial Park (BIP), Old SEZ, Boranada, Jodhpur, Rajasthan 342012, India",
+    "email": "jetain@sunriseartexports.com",
+    "phone": "+91 291 2638756",
+    "website": "https://sunriseartexports.com/",
+    "products": [
+      "Upholstered sofas",
+      "Booth seating",
+      "Chairs",
+      "Benches",
+      "Stools",
+      "Coffee tables",
+      "Wardrobes",
+      "Beds",
+      "Media consoles",
+      "Crockery cabinets"
+    ],
+    "description": "The Sunrise Art & Exports website also uses the name Sunrise International. It presents upholstered seating and wooden furniture for homes and commercial interiors.",
+    "categories": [
+      "upholstery",
+      "seating",
+      "storage",
+      "bedroom",
+      "dining"
+    ],
+    "sources": [
+      "https://sunriseartexports.com/",
+      "https://sunriseartexports.com/contact-us/",
+      "https://sunriseartexports.com/wooden-furniture-exporters/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 11,
+    "name": "Handicrafts Village",
+    "address": "Plots 120, 121 and 122, Khasra No. 277/1, Salawas Industrial Area, Jodhpur, Rajasthan, India",
+    "email": "info@handicraftsvillage.com",
+    "phone": "+91 8000100639",
+    "website": "https://handicraftsvillage.com/",
+    "products": [
+      "Hotel chairs",
+      "Stools",
+      "Sofas",
+      "Dining sets",
+      "Dining tables",
+      "Side tables",
+      "Beds",
+      "Outdoor furniture",
+      "Wall clocks",
+      "Mirrors"
+    ],
+    "description": "Handicrafts Village lists Shashwat Furnishing Solutions Limited as the operating company. Its Salawas manufacturing unit serves hospitality and home furniture buyers.",
+    "categories": [
+      "seating",
+      "dining",
+      "outdoor",
+      "bedroom",
+      "decor"
+    ],
+    "sources": [
+      "https://handicraftsvillage.com/",
+      "https://handicraftsvillage.com/contact-us/",
+      "https://handicraftsvillage.com/about-us/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 12,
+    "name": "Royal Art & Exports",
+    "address": "H-70, 71 and 83, 2nd Phase, Boranada Industrial State, Jodhpur, Rajasthan 342008, India",
+    "email": "info@royalartexports.com",
+    "phone": "+91 9928076323",
+    "website": "https://royalartexports.com/",
+    "products": [
+      "Iron stools",
+      "Canvas ottomans",
+      "Chairs",
+      "Sofas",
+      "Wooden tables",
+      "Wall cabinets",
+      "Sideboards",
+      "Kitchen cabinets",
+      "Shoe racks",
+      "Wooden mirrors"
+    ],
+    "description": "Royal Art & Exports supplies trade buyers with seating and storage made in wood and iron. Its range includes sets of stools and upholstered ottomans.",
+    "categories": [
+      "seating",
+      "storage",
+      "industrial",
+      "upholstery",
+      "decor"
+    ],
+    "sources": [
+      "https://royalartexports.com/",
+      "https://royalartexports.com/contact/",
+      "https://royalartexports.com/product-category/stools/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 13,
+    "name": "Global Living",
+    "address": "G-730-31, IVth Phase, Boranada, Jodhpur, Rajasthan 342012, India",
+    "email": "sales@thegloballiving.com",
+    "phone": "+91 9828877026",
+    "website": "https://www.thegloballiving.com/",
+    "products": [
+      "Garden chairs",
+      "Outdoor dining furniture",
+      "Dining tables",
+      "Dining chairs",
+      "Dining benches",
+      "Bar stools",
+      "Bedside tables",
+      "Beds",
+      "Sofas",
+      "Sideboards"
+    ],
+    "description": "Global Living offers contract manufacturing and design collaboration. Its outdoor range includes garden chairs and dining furniture, with indoor pieces for bedrooms and living rooms.",
+    "categories": [
+      "outdoor",
+      "seating",
+      "dining",
+      "bedroom",
+      "storage"
+    ],
+    "sources": [
+      "https://www.thegloballiving.com/",
+      "https://www.thegloballiving.com/garden-chairs/",
+      "https://www.thegloballiving.com/contact-us/",
+      "https://www.thegloballiving.com/dining/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 14,
+    "name": "Culture Craft & Furniture Design",
+    "address": "H-264-265, 285-287, Boranada Industrial Park (Old SEZ), Boranada, Jodhpur, Rajasthan 342012, India",
+    "email": "merchandiser01@ccfdju.com",
+    "phone": "+91 7230006797",
+    "website": "https://ccfdju.com/",
+    "products": [
+      "Aluminium chairs",
+      "Cast iron benches",
+      "Armchairs",
+      "Dining chairs",
+      "Marble-top dining tables",
+      "Coffee tables",
+      "Wooden sideboards",
+      "Cabinets",
+      "Wardrobes",
+      "Outdoor furniture"
+    ],
+    "description": "Culture Craft & Furniture Design makes wood and iron furniture. Its Boranada operation lists contract furniture, outdoor collections and dining tables with marble tops.",
+    "categories": [
+      "outdoor",
+      "seating",
+      "dining",
+      "storage",
+      "industrial"
+    ],
+    "sources": [
+      "https://ccfdju.com/",
+      "https://ccfdju.com/contact-us/",
+      "https://ccfdju.com/contract-grade/"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 15,
+    "name": "Artisans Jodhpur",
+    "address": "Marudhar Industrial Area, Basni 2nd Phase, Sangaria Main Road, Jodhpur, Rajasthan, India",
+    "email": "sales@artisansjodhpur.com",
+    "phone": "+91 9928329293",
+    "website": "https://artisansjodhpur.com/",
+    "products": [
+      "Carved panels",
+      "Wooden doors",
+      "TV cabinets",
+      "Bookshelves",
+      "Armoires",
+      "Dining tables",
+      "Chests",
+      "Consoles",
+      "Beds",
+      "Lamps"
+    ],
+    "description": "Artisans Jodhpur, also trading as AJV Exports, makes carved wood furniture and architectural pieces. Its workshops offer painted and distressed finishes.",
+    "categories": [
+      "woodcraft",
+      "storage",
+      "decor",
+      "bedroom",
+      "dining"
+    ],
+    "sources": [
+      "https://artisansjodhpur.com/",
+      "https://artisansjodhpur.com/about-us",
+      "https://artisansjodhpur.com/contact",
+      "https://artisansjodhpur.com/products"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 16,
+    "name": "Johari Handicrafts Pvt Ltd",
+    "address": "Lal Kila, E-576, EPIP, Boranada, Jodhpur, Rajasthan 342001, India",
+    "email": "joharihandicraftspltd@gmail.com",
+    "phone": "+91 9784009000",
+    "website": "https://joharihandicrafts.com/",
+    "products": [
+      "Wooden gifts",
+      "Decorative boxes",
+      "Candle stands",
+      "Chandeliers",
+      "Lamps",
+      "Hooks and hangers",
+      "Mirrors and frames",
+      "Planters",
+      "Bar stools",
+      "Garden furniture"
+    ],
+    "description": "Johari offers wood and iron handicrafts, lighting and garden furniture. Buyers can share a reference photo to discuss custom finishes and colours.",
+    "categories": [
+      "woodcraft",
+      "metalcraft",
+      "decor",
+      "outdoor",
+      "seating"
+    ],
+    "sources": [
+      "https://joharihandicrafts.com/contact-us/",
+      "https://joharihandicrafts.com/products/",
+      "https://joharihandicrafts.com/boxes/",
+      "https://ihgfdelhifair.in/autumn/fairdirectory/?alpha=J"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 17,
+    "name": "Curio Crafts",
+    "address": "C-55, M.I.A., Phase II, Basni, Jodhpur, Rajasthan 342005, India",
+    "email": "info@curiojodhpur.com",
+    "phone": "+91 291 2748165",
+    "website": "https://www.curiojodhpur.com/",
+    "products": [
+      "Candle holders",
+      "Tabletop accessories",
+      "Wall décor",
+      "Christmas decorations",
+      "Seasonal gifts",
+      "Indoor furniture",
+      "Outdoor furniture"
+    ],
+    "description": "Curio Crafts runs separate iron and wood production facilities. It combines these materials with glass or stone for decorative collections, furniture and seasonal gifts.",
+    "categories": [
+      "metalcraft",
+      "woodcraft",
+      "decor",
+      "outdoor"
+    ],
+    "sources": [
+      "https://www.curiojodhpur.com/",
+      "https://www.curiojodhpur.com/contactus.aspx",
+      "https://www.curiojodhpur.com/companyprofile.aspx"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 18,
+    "name": "JJ Form Art",
+    "address": "G-573, Road 10, MIA, Basni 2nd Phase, Jodhpur, Rajasthan 342005, India",
+    "email": "jj.formart@gmail.com",
+    "phone": "+91 291 3523969",
+    "website": "https://jjformart.com/",
+    "products": [
+      "Garden furniture",
+      "Gift boxes",
+      "Storage boxes",
+      "Animal figurines",
+      "Wall décor",
+      "Pillar candle holders",
+      "Lamps",
+      "Christmas decorations",
+      "Papier-mâché crafts",
+      "Inlay work"
+    ],
+    "description": "JJ Form Art makes iron and wood handicrafts in Basni. Its collections combine metal, reclaimed wood, leather and fabric across gifts, lighting and home accessories.",
+    "categories": [
+      "metalcraft",
+      "woodcraft",
+      "decor",
+      "outdoor"
+    ],
+    "sources": [
+      "https://jjformart.com/",
+      "https://www.jjformart.com/About-company-jj-formart-jodhpur-handicrafts.aspx",
+      "https://www.jjformart.com/Contact-us-jjformart-jodhpur-handicrafts.aspx"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 19,
+    "name": "Assume Exports",
+    "address": "216, Rajeev Nagar, Basni 1st Phase, Jodhpur, Rajasthan 342005, India",
+    "email": "info@assumeexports.com",
+    "phone": "+91 291 2720061",
+    "website": "https://www.assumeexports.com/",
+    "products": [
+      "Wooden lamps",
+      "Iron lamps",
+      "Lampshades",
+      "Candle stands",
+      "Industrial lamps",
+      "Single-log lamps",
+      "Reclaimed lamps",
+      "Spare-part lamps",
+      "Iron furniture",
+      "Rugs"
+    ],
+    "description": "Assume Exports specialises in lighting, from single-log lamps to industrial designs using metal and reclaimed components. Its catalogue also covers furniture and rugs.",
+    "categories": [
+      "decor",
+      "metalcraft",
+      "woodcraft",
+      "industrial"
+    ],
+    "sources": [
+      "https://www.assumeexports.com/",
+      "https://www.assumeexports.com/contactus.aspx",
+      "https://www.assumeexports.com/gallary.aspx"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": 20,
+    "name": "Aaina Art & Craft",
+    "address": "K. No. 72/2 and 70/2, Bherav Industrial Area, Salawas Boranada Road, Nandwan, Jodhpur, Rajasthan 342013, India",
+    "email": "jitesh@aainaart.com",
+    "phone": "+91 291 2952904",
+    "website": "https://aainaart.com/",
+    "products": [
+      "Decorative accessories",
+      "Antique reproduction furniture",
+      "Wardrobes",
+      "Sideboards",
+      "Coffee tables",
+      "Beds",
+      "Bookshelves",
+      "Side tables",
+      "Dining tables",
+      "Chairs"
+    ],
+    "description": "Aaina Art & Craft lists design objects, accessories and reclaimed wood furniture. It reports in-house wood treatment and packing, with Germany and Spain among its export destinations.",
+    "categories": [
+      "decor",
+      "woodcraft",
+      "bedroom",
+      "dining",
+      "storage",
+      "seating",
+      "industrial"
+    ],
+    "sources": [
+      "https://aainaart.com/",
+      "https://aainaart.com/aboutus.aspx",
+      "https://aainaart.com/diningtables.aspx",
+      "https://aainaart.com/coffeetables.aspx"
+    ],
+    "checked": "2026-12-30"
+  }
+]

@@ -5,7 +5,7 @@ const admin = [
   ['/admin/products','Products'], ['/admin/products/import','Product import'], ['/admin/categories','Categories'],
   ['/admin/vendors/import','Manufacturer import'], ['/admin/files','Files'],
 ];
-const catalogue = [['/castings','Castings'],['/manufacturers','Foundries'],['/products','Supplier products'],['/suppliers','Supplier profiles']];
+const catalogue = [['/castings','Castings'],['/manufacturers','Foundries'],['/furniture/jodhpur/manufacturers','Jodhpur manufacturers'],['/products','Supplier products'],['/suppliers','Supplier profiles']];
 export default function WorkspaceNav() {
   const {pathname}=useLocation();
   const current = ({'/admin/dashboard':'/admin','/admin-panel':'/admin/users','/admin-products':'/admin/products'} as Record<string,string>)[pathname] || pathname;

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Sohan Handicrafts",
+    "website": "https://www.sohanhandicrafts.com/",
+    "source": "https://www.sohanhandicrafts.com/",
+    "category": "storage"
+  },
+  {
+    "id": 2,
+    "name": "Appu Art and Handicrafts",
+    "website": "https://appuartandhandicrafts.com/",
+    "source": "https://appuartandhandicrafts.com/",
+    "category": "storage"
+  },
+  {
+    "id": 3,
+    "name": "Nakoda Exports",
+    "website": "https://nakodaexports.in/",
+    "source": "https://nakodaexports.in/",
+    "category": "dining"
+  },
+  {
+    "id": 4,
+    "name": "Amit Art Exports",
+    "website": "https://www.amitartexports.com/",
+    "source": "https://www.amitartexports.com/",
+    "category": "dining"
+  },
+  {
+    "id": 5,
+    "name": "Pearl Art Exports",
+    "website": "https://www.pearlartexports.com/",
+    "source": "https://www.pearlartexports.com/",
+    "category": "bedroom"
+  },
+  {
+    "id": 6,
+    "name": "Shree Nemi Art Export",
+    "website": "https://www.shreenemiartexports.com/",
+    "source": "https://www.shreenemiartexports.com/",
+    "category": "bedroom"
+  },
+  {
+    "id": 7,
+    "name": "Indicraft",
+    "website": "https://indicraft.co.in/",
+    "source": "https://indicraft.co.in/",
+    "category": "industrial"
+  },
+  {
+    "id": 8,
+    "name": "Arihant Art Exim",
+    "website": "https://www.arihantart.com/",
+    "source": "https://www.arihantart.com/contact.html",
+    "category": "industrial"
+  },
+  {
+    "id": 9,
+    "name": "Janki Udyog",
+    "website": "https://jankiudyog.in/",
+    "source": "https://jankiudyog.in/contact",
+    "category": "upholstery"
+  },
+  {
+    "id": 10,
+    "name": "Sunrise Art & Exports",
+    "website": "https://sunriseartexports.com/",
+    "source": "https://sunriseartexports.com/wooden-furniture-exporters/",
+    "category": "upholstery"
+  },
+  {
+    "id": 11,
+    "name": "Handicrafts Village",
+    "website": "https://handicraftsvillage.com/",
+    "source": "https://handicraftsvillage.com/",
+    "category": "seating"
+  },
+  {
+    "id": 12,
+    "name": "Royal Art & Exports",
+    "website": "https://royalartexports.com/",
+    "source": "https://royalartexports.com/",
+    "category": "seating"
+  },
+  {
+    "id": 13,
+    "name": "Global Living",
+    "website": "https://www.thegloballiving.com/",
+    "source": "https://www.thegloballiving.com/garden-chairs/",
+    "category": "outdoor"
+  },
+  {
+    "id": 14,
+    "name": "Culture Craft & Furniture Design",
+    "website": "https://ccfdju.com/",
+    "source": "https://ccfdju.com/",
+    "category": "outdoor"
+  },
+  {
+    "id": 15,
+    "name": "Artisans Jodhpur",
+    "website": "https://artisansjodhpur.com/",
+    "source": "https://artisansjodhpur.com/contact",
+    "category": "woodcraft"
+  },
+  {
+    "id": 16,
+    "name": "Johari Handicrafts Pvt Ltd",
+    "website": "https://joharihandicrafts.com/",
+    "source": "https://joharihandicrafts.com/boxes/",
+    "category": "woodcraft"
+  },
+  {
+    "id": 17,
+    "name": "Curio Crafts",
+    "website": "https://www.curiojodhpur.com/",
+    "source": "https://www.curiojodhpur.com/",
+    "category": "metalcraft"
+  },
+  {
+    "id": 18,
+    "name": "JJ Form Art",
+    "website": "https://jjformart.com/",
+    "source": "https://jjformart.com/",
+    "category": "metalcraft"
+  },
+  {
+    "id": 19,
+    "name": "Assume Exports",
+    "website": "https://www.assumeexports.com/",
+    "source": "https://www.assumeexports.com/contactus.aspx",
+    "category": "decor"
+  },
+  {
+    "id": 20,
+    "name": "Aaina Art & Craft",
+    "website": "https://aainaart.com/",
+    "source": "https://aainaart.com/aboutus.aspx",
+    "category": "decor"
+  }
+]

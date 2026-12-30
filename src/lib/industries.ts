@@ -9,12 +9,13 @@ export const industries = [
     path: '/furniture', image: 'furniture', title: 'Furniture & Handicrafts',
     summary: 'Solid wood furniture, handcrafted brassware and home décor.',
     alt: 'A mango wood sideboard, cane chair and coffee table with brass vessels and carved woodwork',
-    links: [['Explore handicrafts','/handicrafts'],['Jodhpur furniture','/furniture/jodhpur']],
+    links: [['Explore handicrafts','/handicrafts'],['Find a manufacturer','/furniture/jodhpur/manufacturers']],
   },
 ];
 export const resources = [
   {path:'/castings', title:'Castings catalogue'},
-  {path:'/manufacturers', title:'Foundry directory'},
+  {path:'/manufacturers', title:'Indian foundries'},
+  {path:'/furniture/jodhpur/manufacturers', title:'Jodhpur manufacturers'},
   {path:'/suppliers', title:'Supplier profiles'},
   {path:'/furniture/jodhpur', title:'Jodhpur furniture'},
   {path:'/products', title:'Supplier products'},

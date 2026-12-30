@@ -49,8 +49,8 @@ export default function Header() {
       <Brand/>
       <nav aria-label="Main navigation" className="hidden xl:flex gap-7 items-center text-sm font-medium">
         <MenuLinks name="Industries" items={industries}/>
-        <MenuLinks name="Catalogues" items={resources}/>
-        <NavLink className="hover:text-accent underline-offset-8" to="/manufacturers">Manufacturers</NavLink>
+        <MenuLinks name="Catalogues" items={resources.filter(i=>!i.path.endsWith("/manufacturers"))}/>
+        <MenuLinks name="Manufacturers" items={resources.filter(i=>i.path.endsWith("/manufacturers"))}/>
         {company.slice(0,2).map(i=><NavLink key={i.path} to={i.path} className="hover:text-accent underline-offset-8">{i.title}</NavLink>)}
       </nav>
       <div className="flex items-center gap-3 sm:gap-5">

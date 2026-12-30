@@ -17,6 +17,7 @@ import SupportPage, { EnquiryPage } from "./pages/SupportPage";
 import NotFound from "./pages/NotFound";
 import { RoleBasedRoute } from "./components/RoleBasedRoute";
 
+const JodhpurDirectory = React.lazy(() => import("./pages/JodhpurDirectory"));
 const RFQPage = React.lazy(() => import("./pages/RFQPage"));
 const ProductsPage = React.lazy(() => import("./pages/ProductsPage"));
 const SuppliersPage = React.lazy(() => import("./pages/SuppliersPage"));
@@ -74,6 +75,7 @@ const App: React.FC = () => {
               <Route path="/" element={<Layout><Index /></Layout>} />
               <Route path="/home" element={<Layout><IndustryHome /></Layout>} />
               <Route path="/engineering" element={<Layout><HomePage /></Layout>} />
+              <Route path="/furniture/jodhpur/manufacturers/:id?" element={<Layout><JodhpurDirectory /></Layout>} />
               {["/furniture", "/handicrafts", "/furniture/jodhpur"].map(path =>
                 <Route key={path} path={path} element={<Layout><CollectionPage key={path} /></Layout>} />
               )}
