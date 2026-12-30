@@ -68,7 +68,7 @@ export const RFQCartProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const requireAuth = () => {
     if (!user) {
       toast.error('Please sign in to add products to your RFQ');
-      navigate('/auth');
+      navigate('/auth?returnTo=' + encodeURIComponent(window.location.pathname + window.location.search));
       return false;
     }
     return true;

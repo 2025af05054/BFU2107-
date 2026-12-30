@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useUserRole, UserRole } from '@/hooks/useUserRole';
 import { useAuth } from '@/contexts/AuthContext';
 import { Loader2, Shield } from 'lucide-react';
@@ -12,6 +12,7 @@ interface RoleBasedRouteProps {
 }
 
 export const RoleBasedRoute = ({ children, allowedRoles, fallback }: RoleBasedRouteProps) => {
+  const location = useLocation();
   const { user, loading: authLoading } = useAuth();
   const { role, loading: roleLoading } = useUserRole();
 
@@ -24,7 +25,7 @@ export const RoleBasedRoute = ({ children, allowedRoles, fallback }: RoleBasedRo
   }
 
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    return <Navigate to={"/auth?returnTo=" + encodeURIComponent(location.pathname + location.search)} replace />;
   }
 
   if (!role || !allowedRoles.includes(role)) {

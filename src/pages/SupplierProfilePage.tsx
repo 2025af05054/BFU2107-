@@ -102,7 +102,7 @@ const SupplierProfilePage = () => {
             <div className="flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <CardTitle className="text-2xl">{displayName}</CardTitle>
-                <Badge variant="secondary" className="bg-success/10 text-success">✓ Verified</Badge>
+
               </div>
               {contactInfo.description && (
                 <CardDescription className="mt-2">{contactInfo.description}</CardDescription>
@@ -152,7 +152,8 @@ const SupplierProfilePage = () => {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {supplierProducts.map((product) => (
-            <Card key={product.id} className="shadow-card">
+            <Card key={product.id} className="shadow-card overflow-hidden">
+              {product.images[0] && <img loading="lazy" className="aspect-[4/3] object-cover w-full" src={product.images[0]} alt={product.name}/>}
               <CardHeader>
                 <CardTitle className="text-lg line-clamp-1">{product.name}</CardTitle>
                 <Badge variant="secondary" className="w-fit text-xs">{product.category}</Badge>
@@ -164,6 +165,7 @@ const SupplierProfilePage = () => {
                 </p>
                 <Button
                   size="sm"
+                  disabled={product.stock_available === 0}
                   className="w-full"
                   onClick={() =>
                     addIdentifiedProduct({
@@ -177,7 +179,7 @@ const SupplierProfilePage = () => {
                   }
                 >
                   <FileText className="w-4 h-4 mr-2" />
-                  Add to RFQ
+                  {product.stock_available === 0 ? "Out of stock" : "Add to RFQ"}
                 </Button>
               </CardContent>
             </Card>

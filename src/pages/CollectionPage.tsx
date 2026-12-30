@@ -41,12 +41,13 @@ const collections = [
 const mailbox = "sales@buyforus.in";
 const field = "block w-full mt-2 bg-white text-base font-normal border border-stone-300 rounded-md p-3 focus:outline-offset-2";
 
-function Enquiry({ collection }: { collection: typeof collections[number] }) {
+export function Enquiry({ collection, support = false }: { collection: {title:string; example:string}; support?:boolean }) {
   const { search } = useLocation();
   const [message, setMessage] = useState(() => new URLSearchParams(search).get("item")?.slice(0, 500) ?? "");
-  const [request, setRequest] = useState("Quotation");
+  const initial = new URLSearchParams(search).get("request");
+  const [request, setRequest] = useState(initial === "Sample" || initial === "Catalogue" ? initial : "Quotation");
   const [status, setStatus] = useState("");
-  const subject = collection.title + " | " + request;
+  const subject = support ? collection.title : collection.title + " | " + request;
   const body = "Hello BUY FOR US,\n\n" + message.trim();
   const draft = "To: " + mailbox + "\nSubject: " + subject + "\n\n" + body;
 
@@ -72,17 +73,17 @@ function Enquiry({ collection }: { collection: typeof collections[number] }) {
         }
       }}>
       <div>
-        <h2 className="font-serif text-4xl">Your sourcing brief</h2>
-        <p className="mt-4 leading-7">Include the product, dimensions, materials, finish, quantity, packaging and destination. For a catalogue, just describe your interests.</p>
+        <h2 className="font-serif text-4xl">{support ? "Support request" : "Your sourcing brief"}</h2>
+        <p className="mt-4 leading-7">{support ? "Tell us what happened and include the order or request number if available." : "For a quote, include the product, specifications, quantity and destination. For a catalogue, describe your interests."}</p>
         <p className="mt-4 leading-7">Send your request through your own email app to <strong>{mailbox}</strong>. Keep confidential designs out of the first email.</p>
       </div>
       <div className="space-y-5 min-w-0">
-        <label className="block font-medium">Request type
+        {!support && <label className="block font-medium">Request type
           <select className={field} value={request} onChange={e => setRequest(e.target.value)}>
             <option>Quotation</option><option>Sample</option><option>Catalogue</option>
           </select>
-        </label>
-        <label className="block font-medium">Project details
+        </label>}
+        <label className="block font-medium">{support ? "Your question" : "Project details"}
           <textarea className={field} required maxLength={500} rows={5} placeholder={collection.example}
             value={message} onChange={e => setMessage(e.target.value)} />
         </label>
@@ -103,15 +104,15 @@ function Enquiry({ collection }: { collection: typeof collections[number] }) {
 export default function CollectionPage() {
   const { pathname, search } = useLocation();
   const item = collections.find(c => c.path === pathname.toLowerCase().replace(/\/+$/, "")) ?? collections[0];
-  const accent = item.image === "handicrafts" ? "bg-[#914629]" : "bg-[#495439]";
+  const accent = item.image === "handicrafts" ? "bg-[#914629]" : "bg-primary";
   return (
-    <div className="bg-[#fbf8f2] text-[#30251c]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 py-10 lg:py-16">
+    <div className="bg-[#faf8f3]">
+      <div className="frame section-space">
         <section className="grid items-center gap-8 lg:grid-cols-[4fr_5fr] lg:gap-16">
           <div>
-            <p className="uppercase text-xs tracking-[.21em] font-semibold">India / Wholesale sourcing</p>
-            <h1 className="mt-5 text-5xl sm:text-6xl font-serif tracking-tight">{item.title}</h1>
-            <p className="my-6 text-lg leading-8">{item.intro}</p>
+            <p className="eyebrow">India / Wholesale sourcing</p>
+            <h1 className="display mt-5">{item.title}</h1>
+            <p className="my-6 text-lg copy">{item.intro}</p>
             <a href="#brief" className={accent + " inline-flex items-center gap-4 text-white px-6 py-3 rounded-md"}>Start an enquiry <ArrowDown size={18}/></a>
             <nav aria-label="Related collections" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
               {collections.filter(c => c !== item).map(c => <Link key={c.path} to={c.path} className="inline-flex gap-1 items-center underline underline-offset-4">{c.title}<ArrowUpRight size={16}/></Link>)}

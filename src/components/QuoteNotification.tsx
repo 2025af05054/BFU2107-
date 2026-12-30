@@ -27,7 +27,7 @@ const QuoteNotification = () => {
   if (!user) {
     return (
       <Link to="/auth">
-        <Button variant="outline" size="icon">
+        <Button aria-label="Notifications" variant="outline" size="icon">
           <Bell className="w-4 h-4" />
         </Button>
       </Link>
@@ -54,7 +54,7 @@ const QuoteNotification = () => {
   return (
     <DropdownMenu onOpenChange={handleOpenChange}>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="relative">
+        <Button aria-label="Notifications" variant="outline" size="icon" className="relative">
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
             <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center p-0">

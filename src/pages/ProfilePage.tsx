@@ -532,7 +532,7 @@ const ProfilePage = () => {
                     onChange={(e) => updateField('mobile', e.target.value)}
                     disabled={!isEditing}
                     className={!isEditing ? 'bg-muted' : ''}
-                    placeholder="+91 XXXXX XXXXX"
+                    placeholder="Include your country code"
                   />
                 </div>
               </div>

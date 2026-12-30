@@ -86,8 +86,6 @@ const SupplierPortfolioPage = () => {
         description: selectedRow.product_description || "",
         images: selectedRow.product_images || [],
         supplier: supplier?.company_name || "",
-        rating: 5,
-        inStock: true,
         isWishlisted: false,
       }
     : null;

@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="bfu-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="50%" stop-color="#eab308" />
-      <stop offset="100%" stop-color="#d97706" />
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bfu-gradient)" stroke="#fcd34d" stroke-width="2" />
-  <text x="32" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#000000" text-anchor="middle">BFU</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<rect width="40" height="40" rx="9" fill="#123f38"/>
+<path d="M9 10h14a5 5 0 010 10H9m0 0h17a5 5 0 010 10H9M12 10v20" stroke="#fffaf0" stroke-width="3.4"/>
+<circle cx="30" cy="10" r="4" fill="#ee9963"/>
 </svg>

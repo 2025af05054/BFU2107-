@@ -69,7 +69,7 @@ const ManufacturersPage = () => {
       <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading verified manufacturers...</p>
+          <p className="text-muted-foreground">Loading manufacturers…</p>
         </div>
       </div>
     );
@@ -93,11 +93,11 @@ const ManufacturersPage = () => {
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
           <Factory className="w-6 h-6 text-primary" />
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Verified Manufacturers</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Indian foundries</h1>
         </div>
         <p className="text-muted-foreground">
           Researched casting manufacturer profiles across India's major foundry clusters — materials,
-          capacity, certifications, and export readiness, so you know exactly who you're sourcing from.
+          capacity and reported certifications. Confirm current documents before ordering.
         </p>
       </div>
 
@@ -184,7 +184,7 @@ const ManufacturersPage = () => {
                   <Badge variant="outline" className={riskBadgeClass(m.riskLevel)}>
                     {m.riskLevel === "LOW" ? (
                       <span className="flex items-center gap-1">
-                        <ShieldCheck className="w-3 h-3" /> Verified Data
+                        <ShieldCheck className="w-3 h-3" /> Research profile
                       </span>
                     ) : m.riskLevel === "HIGH" ? (
                       "Verify Before RFQ"
@@ -226,7 +226,7 @@ const ManufacturersPage = () => {
 
               <Button variant="default" className="w-full" asChild>
                 <Link to={`/manufacturers/${m.slug}`}>
-                  View Report Card
+                  View manufacturer
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -240,7 +240,7 @@ const ManufacturersPage = () => {
           <CardContent className="text-center py-12">
             <Factory className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No Manufacturers Found</h3>
-            <p className="text-muted-foreground">Try adjusting your search or filters.</p>
+            <p className="text-muted-foreground">Change the filters or <Link className="inline-link" to="/enquiry?line=engineering">request a supplier search</Link>.</p>
           </CardContent>
         </Card>
       )}

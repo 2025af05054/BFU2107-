@@ -24,8 +24,7 @@ interface Product {
   images: string[];
   supplier: string;
   supplierId: string;
-  rating: number;
-  inStock: boolean;
+  inStock?: boolean;
   isWishlisted: boolean;
 }
 
@@ -40,7 +39,7 @@ const ProductsPage = () => {
   const handleSupplierSearch = () => {
     const handle = supplierQuery.trim().toLowerCase().replace(/^@/, '');
     if (!handle) return;
-    navigate(`/s/${handle}`);
+    navigate(`/s/${encodeURIComponent(handle)}`);
   };
 
   useEffect(() => {
@@ -56,20 +55,6 @@ const ProductsPage = () => {
 
   // Fetch products from Supabase
   const { data: productsData, isLoading, error } = useProductsDirect();
-
-  // Deterministic pseudo-random number in [0, 1) seeded by product id, so
-  // display values stay stable across re-renders/refetches instead of
-  // flickering every time productsData changes.
-  const seededRandom = (id: string): number => {
-    let hash = 0;
-    for (let i = 0; i < id.length; i++) {
-      hash = (hash << 5) - hash + id.charCodeAt(i);
-      hash |= 0;
-    }
-    return (hash >>> 0) / 4294967295;
-  };
-
-  const categories = ['all', 'Electronics', 'Industrial', 'Safety Equipment', 'Machinery', 'Tools & Hardware', 'Materials', 'Chemicals', 'Textiles', 'Automotive', 'Medical Equipment'];
 
   // Filter thresholds are fixed at ₹1,000 / ₹10,000; labels display in the
   // viewer's currency without changing the underlying INR comparison.
@@ -87,32 +72,20 @@ const ProductsPage = () => {
       return {
         id: product.id,
         name: product.name,
-        category: product.category || getProductCategory(product.name, product.description),
+        category: product.category || 'Uncategorised',
         description: product.description,
         price: product.price || 0,
         image: product.images && product.images.length > 0 ? product.images[0] : '/placeholder.svg',
         images: product.images || [],
         supplier: product.supplier.company_name || 'Unknown Supplier',
         supplierId: product.supplier_id,
-        rating: 4.0 + seededRandom(product.id) * 1, // Stable placeholder rating between 4.0-5.0
-        inStock: seededRandom(product.id + '-stock') > 0.1, // Stable placeholder stock status
+        inStock: product.stock_available == null ? undefined : product.stock_available > 0,
         isWishlisted: wishlistedItems.has(product.id)
       };
     });
   }, [productsData, wishlistedItems]);
 
-  // Helper function to categorize products based on name/description
-  const getProductCategory = (name: string, description: string): string => {
-    const text = (name + ' ' + description).toLowerCase();
-    
-    if (text.includes('electronic') || text.includes('led') || text.includes('circuit')) return 'Electronics';
-    if (text.includes('steel') || text.includes('metal') || text.includes('pipe')) return 'Industrial';
-    if (text.includes('safety') || text.includes('helmet') || text.includes('ppe')) return 'Safety';
-    if (text.includes('pump') || text.includes('motor') || text.includes('machine')) return 'Machinery';
-    if (text.includes('tool') || text.includes('wrench') || text.includes('hammer')) return 'Tools';
-    
-    return 'Materials';
-  };
+  const categories = ['all', ...Array.from(new Set(products.map(p => p.category))).sort()];
 
   const handleAddToRFQ = (product: Product) => {
     addIdentifiedProduct({
@@ -145,8 +118,7 @@ const ProductsPage = () => {
     setDetailOpen(true);
   };
 
-  // Helper function to format price display. Stored prices are in INR;
-  // formatCurrency converts to USD automatically for non-Indian viewers.
+  // Catalogue prices are recorded and shown in INR.
   const formatPrice = (product: Product): string => {
     if (product.price > 0) {
       return formatCurrency(product.price);
@@ -156,11 +128,13 @@ const ProductsPage = () => {
   const filteredProducts = useMemo(() => {
     let filtered = products.filter(product => {
       const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           product.description.toLowerCase().includes(searchQuery.toLowerCase());
+                           product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           product.supplier.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           product.category.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
       const matchesPrice = priceRange === 'all' ||
-        (priceRange === 'low' && product.price <= 1000) ||
-        (priceRange === 'medium' && product.price > 1000 && product.price <= 10000) ||
+        (priceRange === 'low' && product.price > 0 && product.price <= 1000) ||
+        (priceRange === 'medium' && product.price > 1000 && product.price > 0 && product.price <= 10000) ||
         (priceRange === 'high' && product.price > 10000);
 
       return matchesSearch && matchesCategory && matchesPrice;
@@ -173,8 +147,6 @@ const ProductsPage = () => {
           return a.price - b.price;
         case 'price-high':
           return b.price - a.price;
-        case 'rating':
-          return b.rating - a.rating;
         default:
           return a.name.localeCompare(b.name);
       }
@@ -212,8 +184,8 @@ const ProductsPage = () => {
   return (
     <div className="container mx-auto px-4 py-6 md:py-8">
       <div className="mb-6 md:mb-8">
-        <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-2">🛒 Product Catalog</h1>
-        <p className="text-muted-foreground">Browse our extensive catalog of admin-curated products. Add items to your RFQ or save them to your wishlist</p>
+        <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-2">Supplier products</h1>
+        <p className="text-muted-foreground">Browse by supplier or category. Published prices are in Indian rupees (INR). Confirm freight and delivery terms in your quotation.</p>
       </div>
 
       {/* Search Supplier by Portfolio ID */}
@@ -223,7 +195,7 @@ const ProductsPage = () => {
             <div className="flex-1 relative">
               <AtSign className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
               <Input
-                placeholder="Search supplier by portfolio ID (e.g. rayban_traders)..."
+                placeholder="Enter a supplier portfolio ID"
                 value={supplierQuery}
                 onChange={(e) => setSupplierQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSupplierSearch()}
@@ -287,7 +259,7 @@ const ProductsPage = () => {
                   <SelectItem value="name">Name A-Z</SelectItem>
                   <SelectItem value="price-low">Price: Low to High</SelectItem>
                   <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="rating">Highest Rated</SelectItem>
+
                 </SelectContent>
               </Select>
             </div>
@@ -347,7 +319,7 @@ const ProductsPage = () => {
                           <SelectItem value="name">Name A-Z</SelectItem>
                           <SelectItem value="price-low">Price: Low to High</SelectItem>
                           <SelectItem value="price-high">Price: High to Low</SelectItem>
-                          <SelectItem value="rating">Highest Rated</SelectItem>
+
                         </SelectContent>
                       </Select>
                     </div>
@@ -388,8 +360,9 @@ const ProductsPage = () => {
         <Card className="shadow-card">
           <CardContent className="text-center py-12">
             <Search className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No Products Found</h3>
-            <p className="text-muted-foreground">Try adjusting your search criteria or filters.</p>
+            <h3 className="text-lg font-semibold mb-2">{products.length ? 'No matching products' : 'No products published yet'}</h3>
+            <a href="/enquiry" className="inline-link mb-3">Request a product</a>
+            <p className="text-muted-foreground">Change the filters or tell us what you need.</p>
           </CardContent>
         </Card>
       ) : (
@@ -400,6 +373,8 @@ const ProductsPage = () => {
                 key={product.id}
                 className="relative aspect-square rounded-md sm:rounded-lg overflow-hidden bg-muted cursor-pointer group"
                 onClick={() => handleOpenDetail(product.id)}
+                onKeyDown={e=>{if(e.target===e.currentTarget && e.key==='Enter')handleOpenDetail(product.id)}}
+                tabIndex={0} aria-label={product.name}
               >
                 <img
                   src={product.image}
@@ -438,7 +413,7 @@ const ProductsPage = () => {
                   </div>
                 )}
 
-                {!product.inStock && (
+                {product.inStock === false && (
                   <Badge variant="destructive" className="absolute top-1 left-1 sm:top-2 sm:left-2 z-10 text-[10px]">
                     Out of Stock
                   </Badge>
@@ -454,7 +429,7 @@ const ProductsPage = () => {
                         images={product.images}
                         productName={product.name}
                       />
-                      {!product.inStock && (
+                      {product.inStock === false && (
                         <Badge variant="destructive" className="absolute bottom-1 left-1 text-xs z-10">
                           Out of Stock
                         </Badge>
@@ -484,7 +459,7 @@ const ProductsPage = () => {
                           <p className="text-sm font-medium">
                             {formatPrice(product)}
                           </p>
-                          <p className="text-sm text-muted-foreground">{product.supplier} • ⭐ {product.rating.toFixed(1)}</p>
+                          <p className="text-sm text-muted-foreground">{product.supplier}</p>
                         </div>
                         <div className="flex gap-2">
                           <Button
@@ -496,7 +471,7 @@ const ProductsPage = () => {
                           </Button>
                           <Button
                             onClick={() => handleAddToRFQ(product)}
-                            disabled={!product.inStock}
+                            disabled={product.inStock === false}
                           >
                             <FileText className="w-4 h-4 mr-2" />
                             Add to RFQ

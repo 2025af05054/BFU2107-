@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { Building2, Package, FileText, ShoppingCart, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,30 +12,32 @@ import SupplierOrders from "./SupplierOrders";
 type SupplierSection = "profile" | "products" | "rfqs" | "orders";
 
 const SupplierUnifiedDashboard = () => {
-  const [activeSection, setActiveSection] = useState<SupplierSection>("profile");
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab");
+  const activeSection = tab === "orders" || tab === "products" || tab === "profile" ? tab : "rfqs";
 
   const sidebarItems = [
     {
       id: "profile" as SupplierSection,
       label: "Supplier Profile",
       icon: Building2,
-      description: "Manage your supplier profile and information"
+      description: "Update company details"
     },
     {
       id: "products" as SupplierSection,
-      label: "Product Management",
+      label: "Products",
       icon: Package,
-      description: "Upload and manage your product catalog"
+      description: "Manage listings and stock"
     },
     {
       id: "rfqs" as SupplierSection,
-      label: "RFQ Responses",
+      label: "Requests for quotation",
       icon: FileText,
       description: "View RFQs and submit quotes"
     },
     {
       id: "orders" as SupplierSection,
-      label: "Order Management",
+      label: "Orders",
       icon: ShoppingCart,
       description: "Track and manage your orders"
     }
@@ -65,7 +68,7 @@ const SupplierUnifiedDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Settings className="w-5 h-5 text-primary" />
-                  Supplier Menu
+                  Supplier workspace
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
@@ -73,12 +76,13 @@ const SupplierUnifiedDashboard = () => {
                   <div key={item.id}>
                     <Button
                       variant={activeSection === item.id ? "default" : "ghost"}
-                      className={`w-full justify-start px-6 py-4 h-auto ${
+                      className={`w-full justify-start px-4 py-4 h-auto whitespace-normal ${
                         activeSection === item.id 
                           ? "bg-primary text-primary-foreground" 
                           : "hover:bg-muted/50"
                       }`}
-                      onClick={() => setActiveSection(item.id)}
+                      aria-current={activeSection===item.id ? "page" : undefined}
+                      onClick={() => setParams({tab:item.id})}
                     >
                       <div className="flex items-center gap-3">
                         <item.icon className="w-5 h-5" />
@@ -98,7 +102,7 @@ const SupplierUnifiedDashboard = () => {
           </div>
 
           {/* Main Content */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <div className="space-y-6">
               <div>
                 <h1 className="text-3xl font-bold text-foreground">

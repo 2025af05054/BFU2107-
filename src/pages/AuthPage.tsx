@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Header";
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -72,8 +73,8 @@ const friendlyAuthError = (message: string): string => {
 };
 
 const AuthPage = () => {
-  const [step, setStep] = useState<Step>("signin");
-  const [role, setRole] = useState<Role>("customer");
+  const [step, setStep] = useState<Step>(new URLSearchParams(window.location.search).get("join") === "supplier" ? "details" : "signin");
+  const [role, setRole] = useState<Role>(new URLSearchParams(window.location.search).get("join") === "supplier" ? "supplier" : "customer");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string>("");
   const [message, setMessage] = useState<string>("");
@@ -87,7 +88,8 @@ const AuthPage = () => {
   const { user, signUpWithDetails, verifySignupOtp, resendOtp, signInWithPassword } = useAuth();
 
   const searchParams = new URLSearchParams(window.location.search);
-  const returnTo = searchParams.get('returnTo');
+  const next = searchParams.get("returnTo");
+  const returnTo = next && /^\/(?![\/\\])/.test(next) ? next : null;
 
   useEffect(() => {
     if (user) {
@@ -177,13 +179,13 @@ const AuthPage = () => {
     const email = (formData.get("signup-email") as string).trim();
     const password = formData.get("signup-password") as string;
     const name = (formData.get("signup-name") as string).trim();
-    const mobile = (formData.get("signup-mobile") as string).trim();
+    const mobile = (formData.get("signup-mobile") as string).trim().replace(/[\s().-]/g, "");
     const company = (formData.get("signup-company") as string).trim();
     const address = (formData.get("signup-address") as string).trim();
     const gst = ((formData.get("signup-gst") as string | null) ?? "").trim();
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
-    const mobilePattern = /^(\+91[\s-]?)?[6-9]\d{9}$/;
+    const mobilePattern = role === "supplier" ? /^(?:\+91)?[6-9]\d{9}$/ : /^(?:\+[1-9]\d{6,14}|[6-9]\d{9})$/;
     const gstPattern = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
 
     if (!emailPattern.test(email)) {
@@ -193,7 +195,7 @@ const AuthPage = () => {
     }
 
     if (!mobilePattern.test(mobile)) {
-      setError("Please enter a valid 10-digit mobile number (e.g. +91 98765 43210).");
+      setError(role === "supplier" ? "Enter an Indian mobile number." : "Include the country code, for example +49 151 12345678.");
       setIsLoading(false);
       return;
     }
@@ -205,7 +207,7 @@ const AuthPage = () => {
     }
 
     if (address.length < 10) {
-      setError("Please enter a complete address (street, city, state, PIN).");
+      setError("Please enter a complete address (street, city, postcode and country).");
       setIsLoading(false);
       return;
     }
@@ -277,97 +279,29 @@ const AuthPage = () => {
 
   const stepTitle =
     step === "signin"
-      ? "Welcome Back"
+      ? "Welcome back"
       : step === "details"
       ? "Create your business account"
       : "Verify your email";
 
   const stepSubtitle =
     step === "signin"
-      ? "Sign in to manage your business operations"
+      ? "Access your requests, quotations and orders."
       : step === "details"
-      ? "Connect with verified suppliers and buyers across India"
+      ? "Choose a buyer or supplier profile to get started."
       : `Enter the 8-digit code we sent to ${pendingEmail}`;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/40 to-accent/10 relative overflow-hidden">
-      {/* Decorative glows */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full gradient-gold blur-3xl opacity-20" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full gradient-hero blur-3xl opacity-20" />
-
-      {/* Header */}
-      <div className="relative border-b border-card-border bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 rounded-lg flex items-center justify-center shadow-glow border-2 border-amber-300/50 sparkle-gold">
-                <span className="text-black font-bold text-lg drop-shadow-sm">BFU</span>
-              </div>
-              <div className="leading-tight">
-                <div className="text-lg font-bold text-foreground">BUY FOR US</div>
-                <div className="text-[11px] text-muted-foreground">Smart Sourcing Solutions</div>
-              </div>
-            </Link>
-            <div className="hidden sm:block text-sm font-medium text-muted-foreground">
-              India's Leading B2B Marketplace
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <div className="frame py-5 flex items-center justify-between"><Brand/><Link className="inline-link" to="/support">Get help</Link></div>
       {/* Main Content */}
       <div className="relative container mx-auto px-4 py-10 lg:py-16">
         <div className="grid lg:grid-cols-2 gap-0 max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-hover">
-          {/* Left Side - Gold hero panel */}
-          <div className="hidden lg:flex flex-col justify-center gap-8 p-10 gradient-gold text-black relative overflow-hidden">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-white/20 blur-2xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-black/10 blur-2xl" />
-
-            <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full bg-black/10 px-3 py-1 text-xs font-semibold mb-6">
-                <Shield className="h-3.5 w-3.5" /> Trusted by 1000+ businesses
-              </div>
-              <h1 className="text-3xl xl:text-4xl font-extrabold mb-3 leading-tight">{stepTitle}</h1>
-              <p className="text-black/80 font-medium">{stepSubtitle}</p>
+          <div className="hidden lg:flex flex-col justify-between gap-8 p-10 bg-primary text-white">
+            <div><p className="text-xs uppercase tracking-widest text-white/80 mb-5">Business account</p>
+              <h1 className="font-serif text-5xl mb-4">{stepTitle}</h1><p>{stepSubtitle}</p>
             </div>
-
-            <div className="relative space-y-4">
-              <div className="flex items-start gap-3 bg-white/30 backdrop-blur-sm rounded-xl p-3 border border-white/40">
-                <div className="rounded-full bg-black/10 p-2">
-                  <Shield className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold mb-0.5">Verified Businesses</h3>
-                  <p className="text-sm text-black/70">
-                    Connect with authenticated suppliers and buyers
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 bg-white/30 backdrop-blur-sm rounded-xl p-3 border border-white/40">
-                <div className="rounded-full bg-black/10 p-2">
-                  <Building2 className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold mb-0.5">Wide Product Range</h3>
-                  <p className="text-sm text-black/70">
-                    Access thousands of products and services
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 bg-white/30 backdrop-blur-sm rounded-xl p-3 border border-white/40">
-                <div className="rounded-full bg-black/10 p-2">
-                  <User className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold mb-0.5">Easy RFQ Management</h3>
-                  <p className="text-sm text-black/70">
-                    Submit and track your quotes efficiently
-                  </p>
-                </div>
-              </div>
-            </div>
+            <img className="rounded-lg" src="/industries/materials.webp" alt=""/>
           </div>
 
           {/* Right Side - Form */}
@@ -381,13 +315,13 @@ const AuthPage = () => {
 
               {step !== "signin" && (
                 <div className="flex items-center gap-2 mb-6 text-xs font-semibold text-muted-foreground">
-                  <span className={cn("flex items-center gap-1.5", step === "details" && "text-amber-600")}>
-                    <span className={cn("h-5 w-5 rounded-full flex items-center justify-center text-[10px]", step === "details" ? "gradient-gold text-black" : "bg-muted")}>1</span>
+                  <span className={cn("flex items-center gap-1.5", step === "details" && "text-primary")}>
+                    <span className={cn("h-5 w-5 rounded-full flex items-center justify-center text-[10px]", step === "details" ? "bg-primary text-white" : "bg-muted")}>1</span>
                     Your details
                   </span>
                   <span className="flex-1 h-px bg-border" />
-                  <span className={cn("flex items-center gap-1.5", step === "verify" && "text-amber-600")}>
-                    <span className={cn("h-5 w-5 rounded-full flex items-center justify-center text-[10px]", step === "verify" ? "gradient-gold text-black" : "bg-muted")}>2</span>
+                  <span className={cn("flex items-center gap-1.5", step === "verify" && "text-primary")}>
+                    <span className={cn("h-5 w-5 rounded-full flex items-center justify-center text-[10px]", step === "verify" ? "bg-primary text-white" : "bg-muted")}>2</span>
                     Verify email
                   </span>
                 </div>
@@ -395,7 +329,7 @@ const AuthPage = () => {
 
               {step === "signin" && (
                 <div className="grid grid-cols-2 gap-1.5 mb-8 p-1.5 bg-muted rounded-xl">
-                  <Button type="button" className="w-full gradient-gold text-black hover:shadow-gold border-0 font-bold">
+                  <Button type="button" className="w-full bg-primary text-white hover:shadow-gold border-0 font-bold">
                     Sign In
                   </Button>
                   <Button
@@ -425,7 +359,7 @@ const AuthPage = () => {
                   >
                     Sign In
                   </Button>
-                  <Button type="button" className="w-full gradient-gold text-black hover:shadow-gold border-0 font-bold">
+                  <Button type="button" className="w-full bg-primary text-white hover:shadow-gold border-0 font-bold">
                     Sign Up
                   </Button>
                 </div>
@@ -464,7 +398,7 @@ const AuthPage = () => {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <Label htmlFor="signin-password">Password *</Label>
-                      <Link to="/forgot-password" className="text-xs font-semibold text-amber-600 hover:underline">
+                      <Link to="/forgot-password" className="text-xs font-semibold text-primary hover:underline">
                         Forgot password?
                       </Link>
                     </div>
@@ -490,7 +424,7 @@ const AuthPage = () => {
                     Don't have an account?{" "}
                     <button
                       type="button"
-                      className="text-amber-600 font-bold hover:underline"
+                      className="text-primary font-bold hover:underline"
                       onClick={() => {
                         setStep("details");
                         resetMessages();
@@ -514,11 +448,11 @@ const AuthPage = () => {
                         className={cn(
                           "flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-smooth",
                           role === "customer"
-                            ? "border-amber-400 bg-amber-50 shadow-gold"
+                            ? "border-primary bg-muted shadow-gold"
                             : "border-input hover:bg-muted"
                         )}
                       >
-                        <ShoppingBag className={cn("h-6 w-6", role === "customer" ? "text-amber-600" : "text-muted-foreground")} />
+                        <ShoppingBag className={cn("h-6 w-6", role === "customer" ? "text-primary" : "text-muted-foreground")} />
                         <span className="text-sm font-semibold">Buyer</span>
                         <span className="text-xs text-muted-foreground">Procurement &amp; sourcing</span>
                       </button>
@@ -528,11 +462,11 @@ const AuthPage = () => {
                         className={cn(
                           "flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-smooth",
                           role === "supplier"
-                            ? "border-amber-400 bg-amber-50 shadow-gold"
+                            ? "border-primary bg-muted shadow-gold"
                             : "border-input hover:bg-muted"
                         )}
                       >
-                        <Factory className={cn("h-6 w-6", role === "supplier" ? "text-amber-600" : "text-muted-foreground")} />
+                        <Factory className={cn("h-6 w-6", role === "supplier" ? "text-primary" : "text-muted-foreground")} />
                         <span className="text-sm font-semibold">Supplier</span>
                         <span className="text-xs text-muted-foreground">Manufacturer &amp; seller</span>
                       </button>
@@ -556,17 +490,16 @@ const AuthPage = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="signup-mobile">Mobile Number *</Label>
+                      <Label htmlFor="signup-mobile">Phone number *</Label>
                       <div className="relative">
                         <Phone className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
                         <Input
                           id="signup-mobile"
                           name="signup-mobile"
                           type="tel"
-                          placeholder="+91 98765 43210"
+                          autoComplete="tel" placeholder={role === "supplier" ? "+91 98765 43210" : "+49 151 12345678"}
                           className="pl-10 h-11 rounded-xl"
-                          pattern="^(\+91[\s-]?)?[6-9]\d{9}$"
-                          title="Enter a valid 10-digit mobile number"
+                          maxLength={26}
                           required
                         />
                       </div>
@@ -667,9 +600,9 @@ const AuthPage = () => {
                       className="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
                       I agree to BUY FOR US's{" "}
-                      <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-amber-600 font-semibold underline">Terms & Conditions</Link>
+                      <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline">Terms & Conditions</Link>
                       {" "}and{" "}
-                      <Link to="/policy" target="_blank" rel="noopener noreferrer" className="text-amber-600 font-semibold underline">Privacy Policy</Link>
+                      <Link to="/policy" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline">Privacy Policy</Link>
                     </label>
                   </div>
 
@@ -688,7 +621,7 @@ const AuthPage = () => {
                     Already have an account?{" "}
                     <button
                       type="button"
-                      className="text-amber-600 font-bold hover:underline"
+                      className="text-primary font-bold hover:underline"
                       onClick={() => {
                         setStep("signin");
                         resetMessages();
@@ -741,7 +674,7 @@ const AuthPage = () => {
                       type="button"
                       className={cn(
                         "font-semibold hover:underline",
-                        resendCooldown > 0 ? "text-muted-foreground cursor-not-allowed" : "text-amber-600"
+                        resendCooldown > 0 ? "text-muted-foreground cursor-not-allowed" : "text-primary"
                       )}
                       onClick={handleResend}
                       disabled={resendCooldown > 0}

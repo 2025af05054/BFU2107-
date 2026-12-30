@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { User, FileText, Package, Settings, Search } from "lucide-react";
@@ -13,13 +14,15 @@ import { useUserRole } from "@/hooks/useUserRole";
 type DashboardSection = "profile" | "rfq" | "orders";
 
 const UserDashboard = () => {
-  const [activeSection, setActiveSection] = useState<DashboardSection>("profile");
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab");
+  const activeSection = tab === "orders" || tab === "profile" ? tab : "rfq";
   const [productSearch, setProductSearch] = useState("");
   const navigate = useNavigate();
   const { isSupplier, loading: roleLoading } = useUserRole();
 
-  // Suppliers have their own Supplier Dashboard (Profile, RFQ Responses,
-  // Order Management) with supplier-scoped data. This page's three tabs are
+  // Suppliers have their own Supplier Dashboard (Profile, Requests for quotation,
+  // Orders) with supplier-scoped data. This page's three tabs are
   // built for customers -- "Create RFQ" doesn't apply to a supplier, and the
   // RFQ/order lists here would otherwise duplicate the Supplier Dashboard
   // with a confusingly different label. Send suppliers straight there. Wait
@@ -45,13 +48,13 @@ const UserDashboard = () => {
     },
     {
       id: "rfq" as DashboardSection,
-      label: "RFQ Dashboard",
+      label: "Requests for quotation",
       icon: FileText,
       description: "View and manage your RFQs"
     },
     {
       id: "orders" as DashboardSection,
-      label: "Order Tracking",
+      label: "Orders",
       icon: Package,
       description: "Track your orders and deliveries"
     }
@@ -79,7 +82,7 @@ const UserDashboard = () => {
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
-                  placeholder="Search products, e.g. belt, sunglasses, watch..."
+                  placeholder="Search supplier products by name or material"
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleProductSearch()}
@@ -100,7 +103,7 @@ const UserDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Settings className="w-5 h-5 text-primary" />
-                  Dashboard Menu
+                  Buyer workspace
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
@@ -108,12 +111,13 @@ const UserDashboard = () => {
                   <div key={item.id}>
                     <Button
                       variant={activeSection === item.id ? "default" : "ghost"}
-                      className={`w-full justify-start px-6 py-4 h-auto ${
+                      className={`w-full justify-start px-4 py-4 h-auto whitespace-normal ${
                         activeSection === item.id 
                           ? "bg-primary text-primary-foreground" 
                           : "hover:bg-muted/50"
                       }`}
-                      onClick={() => setActiveSection(item.id)}
+                      aria-current={activeSection===item.id ? "page" : undefined}
+                      onClick={() => setParams({tab:item.id})}
                     >
                       <div className="flex items-center gap-3">
                         <item.icon className="w-5 h-5" />
@@ -133,7 +137,7 @@ const UserDashboard = () => {
           </div>
 
           {/* Main Content */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <div className="space-y-6">
               <div>
                 <h1 className="text-3xl font-bold text-foreground">

@@ -1,62 +1,68 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Factory, ClipboardList, PackageCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { industries } from '@/lib/industries';
 
-const lines = [
-  {
-    slug: 'engineering', name: 'Engineering & metals',
-    description: 'Castings, forgings and CNC-machined parts made to your specifications.',
-    links: [['Castings catalogue', '/castings'], ['Manufacturers', '/manufacturers']],
-    alt: 'A cast iron pump housing with a machined steel-grey flange',
-  },
-  {
-    slug: 'furniture', name: 'Furniture & handicrafts',
-    description: 'Solid wood furniture, metalwork and handmade décor for wholesale collections.',
-    links: [['Handicrafts', '/handicrafts'], ['Source from Jodhpur', '/furniture/jodhpur']],
-    alt: 'A fluted wooden sideboard with a dark metal base in a sunlit room',
-  },
-];
+export function Process() {
+  return <section className="frame section-space">
+    <p className="eyebrow">How it works</p>
+    <h2 className="display mt-4">From first brief to delivery</h2>
+    <ol className="grid md:grid-cols-3 gap-7 mt-9">
+      {[
+        { icon: ClipboardList, name:'Share your requirements', text:'Tell us the product, materials, order quantity and destination. Include the delivery date you have in mind.' },
+        { icon: Factory, name:'Review a manufacturer', text:'Compare the proposed process, sample options and relevant supplier documents against your specifications.' },
+        { icon: PackageCheck, name:'Agree on the order', text:'Confirm price, lead time, inspection criteria, packing and shipping responsibilities in writing before production.' },
+      ].map(({icon: Icon,name,text},i)=><li key={name} className="border-t pt-5">
+        <div className="flex items-center justify-between text-[#94603b]"><Icon size={26} strokeWidth={1.5}/><span className="text-sm">0{i+1}</span></div>
+        <h3 className="text-xl font-semibold mt-5 mb-2">{name}</h3><p className="copy">{text}</p>
+      </li>)}
+    </ol>
+  </section>;
+}
 
-export default function IndustryHome() {
-  return (
-    <div className="bg-[#faf9f6] text-[#162e3d]">
-      <div className="mx-auto max-w-[1240px] px-5 pb-14 pt-9 md:pt-14">
-        <p className="text-xs uppercase tracking-[.22em] font-bold text-[#805622]">India to Europe</p>
-        <h1 className="mt-3 font-serif text-4xl tracking-tight md:text-6xl">What are you sourcing?</h1>
-        <p className="mt-3 text-lg text-slate-600">Find an Indian manufacturer for your next component or collection.</p>
-        <div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-6">
-          {lines.map(line => (
-            <article key={line.slug}>
-              <Link to={'/' + line.slug} className="group block focus-visible:outline-offset-4">
-                <div className="overflow-hidden rounded-xl">
-                  <img src={'/industries/' + line.slug + '.webp'} width={1536} height={1024} alt={line.alt}
-                    className="w-full aspect-[3/2] object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                </div>
-                <h2 className="mt-5 flex items-center justify-between gap-2 text-2xl font-semibold tracking-tight lg:text-3xl">
-                  {line.name}<ArrowUpRight aria-hidden className="shrink-0" />
-                </h2>
-                <p className="mt-2 max-w-md leading-relaxed text-slate-600">{line.description}</p>
-              </Link>
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium underline underline-offset-4">
-                {line.links.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
-              </div>
-            </article>
-          ))}
+export default function IndustryHome(){
+  return <>
+    <section className="bg-[#f5f2eb]">
+      <div className="frame grid items-center lg:grid-cols-[.96fr_1.04fr] gap-8 lg:gap-14 py-9 lg:py-14">
+        <div>
+          <p className="eyebrow">B2B sourcing · India to Europe</p>
+          <h1 className="display mt-6">Your sourcing<br/>team <em className="text-[#a24e2c]">in India.</em></h1>
+          <p className="copy mt-6 max-w-lg text-lg">Find Indian manufacturers for precision components, furniture and handicrafts. Get help with supplier selection, samples and quotations for your European business.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
+            <Link to="/enquiry" className="action inline-flex">Request a quote <ArrowRight size={18}/></Link>
+            <Link to="/how-it-works" className="inline-link">How sourcing works</Link>
+          </div>
         </div>
-        <p className="mt-6 text-xs text-slate-600">AI-generated illustrations show example designs. Confirm specifications and availability with our team.</p>
-        <section className="mt-10 border-t border-stone-300 pt-8">
-          <h2 className="text-3xl font-serif">From enquiry to order</h2>
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
-            {[
-              ['Share your brief', 'Include the material, quantity and destination. For furniture, add dimensions and a preferred finish.'],
-              ['Review the details', 'Discuss manufacturing options, samples, lead times and packing with the sourcing team.'],
-              ['Confirm your order', 'Agree on price, quality checks and shipping terms before production begins.'],
-            ].map(([title, body], i) => <li key={title}>
-              <h3 className="font-semibold"><span className="mr-3 text-[#805622]">0{i+1}</span>{title}</h3>
-              <p className="mt-2 text-slate-600">{body}</p>
-            </li>)}
-          </ol>
-        </section>
+        <img fetchPriority="high" src="/industries/materials.webp" width="1536" height="1024" alt="Illustration of a cast pump housing, hammered brass bowl and fluted wooden cabinet" className="w-full lg:aspect-[1.28] object-cover rounded-xl"/>
       </div>
-    </div>
-  );
+    </section>
+    <section className="frame section-space">
+      <div className="flex flex-wrap justify-between items-end gap-4 mb-7">
+        <h2 className="display">What are you sourcing?</h2>
+        <Link to="/manufacturers" className="inline-link">Find a foundry <ArrowUpRight size={16}/></Link>
+      </div>
+      <div className="grid md:grid-cols-3 gap-7">
+        {industries.map(i=><article key={i.path}>
+          <Link to={i.path} className="block group">
+            <div className="overflow-hidden rounded-lg"><img width={1536} height={1024} className="w-full motion-safe:transition-transform duration-500 group-hover:scale-105" src={'/industries/'+i.image+'.webp'} alt=""/></div>
+            <h3 className="flex justify-between items-center gap-2 mt-5 text-xl lg:text-2xl font-semibold tracking-tight">{i.title}<ArrowUpRight size={20}/></h3>
+            <p className="copy mt-1">{i.summary}</p>
+          </Link>
+          <Link className="inline-link mt-4" to={i.to}>{i.action}</Link>
+        </article>)}
+      </div>
+      <p className="mt-6 text-xs text-muted-foreground">AI-generated examples illustrate sourcing categories. Product specifications and availability are confirmed by enquiry.</p>
+    </section>
+    <section className="bg-[#123f38] text-white">
+      <div className="frame grid md:grid-cols-2 items-center gap-8 lg:gap-16 py-12">
+        <img loading="lazy" src="/industries/jodhpur.webp" width="1536" height="1024" alt="Illustration of a craftsperson fitting a drawer" className="rounded-lg"/>
+        <div>
+          <p className="uppercase text-xs tracking-[.17em] text-[#f2c096]">Regional focus · Rajasthan</p>
+          <h2 className="display text-white my-5">Furniture from Jodhpur</h2>
+          <p className="max-w-md text-white/80 leading-7">Planning a private-label collection? Specify the wood, joinery and finish, then discuss samples and packed dimensions before placing a bulk order.</p>
+          <Link className="mt-6 inline-flex items-center gap-3 border-b pb-1" to="/furniture/jodhpur">Explore Jodhpur <ArrowRight size={18}/></Link>
+        </div>
+      </div>
+    </section>
+    <Process/>
+  </>;
 }

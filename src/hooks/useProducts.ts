@@ -12,6 +12,7 @@ interface SupplierProduct {
   category: string;
   images: string[];
   supplier_name?: string;
+  stock_available?: number | null;
   supplier_id: string;
   created_at: string;
   supplier: {
@@ -61,6 +62,7 @@ export const useProductsDirect = () => {
           category,
           images,
           supplier_name,
+          stock_available,
           supplier_id,
           created_at,
           suppliers(
@@ -81,6 +83,7 @@ export const useProductsDirect = () => {
         category: product.category || 'Uncategorized',
         images: product.images || [],
         supplier_id: product.supplier_id,
+        stock_available: product.stock_available,
         created_at: product.created_at,
         supplier: {
           company_name: product.suppliers?.company_name || product.supplier_name || 'Unknown Supplier',

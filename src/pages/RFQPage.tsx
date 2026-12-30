@@ -155,6 +155,10 @@ const RFQPage = () => {
       const supplierIds = new Set(
         products.filter(p => p.supplierId).map(p => p.supplierId)
       );
+      if (supplierIds.size > 1) {
+        toast.error('Create a separate RFQ for each supplier. Remove items from other suppliers to continue.');
+        return;
+      }
       const targetSupplierId = supplierIds.size === 1 ? [...supplierIds][0] : undefined;
 
       const rfqData: CreateRFQData = {
@@ -189,8 +193,8 @@ const RFQPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Create Request for Quote (RFQ)</h1>
-        <p className="text-muted-foreground">Submit your product requirements to receive competitive quotes from verified suppliers.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Request a quotation</h1>
+        <p className="text-muted-foreground">Describe the parts, required quantities and delivery needs. Keep items for different suppliers in separate requests.</p>
         {products.length > 0 && (
           <div className="mt-4 p-3 bg-muted rounded-lg">
             <p className="text-sm font-medium">

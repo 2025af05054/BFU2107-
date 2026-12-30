@@ -27,17 +27,17 @@ const NA = (v: string | null | undefined) =>
 
 const riskMeta: Record<string, { label: string; className: string; icon: JSX.Element }> = {
   LOW: {
-    label: "Data looks reliable — standard pre-RFQ check recommended",
+    label: "Review the latest supplier documents before requesting a quotation.",
     className: "bg-success/10 text-success border-success/20",
     icon: <ShieldCheck className="w-4 h-4" />,
   },
   MEDIUM: {
-    label: "Thin public data — verify core facts by phone before RFQ",
+    label: "Limited public information. Confirm capabilities with the supplier.",
     className: "bg-amber-500/10 text-amber-600 border-amber-500/20",
     icon: <AlertTriangle className="w-4 h-4" />,
   },
   HIGH: {
-    label: "Identity/ambiguity risk — verify this is the right company before any RFQ",
+    label: "Confirm the company identity before sharing specifications.",
     className: "bg-destructive/10 text-destructive border-destructive/20",
     icon: <AlertTriangle className="w-4 h-4" />,
   },
@@ -100,8 +100,8 @@ const ManufacturerProfilePage = () => {
       <Card className="mb-6 shadow-card">
         <CardContent className="pt-6">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-            <div className="flex gap-4 items-start">
-              <div className="w-16 h-16 rounded-lg bg-muted flex items-center justify-center text-2xl font-bold text-muted-foreground flex-shrink-0">
+            <div className="flex gap-4 items-start min-w-0 break-words">
+              <div className="hidden sm:flex w-16 h-16 rounded-lg bg-muted items-center justify-center text-2xl font-bold text-muted-foreground flex-shrink-0">
                 {m.companyName.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -124,6 +124,11 @@ const ManufacturerProfilePage = () => {
           </div>
         </CardContent>
       </Card>
+
+      <div className="flex flex-wrap items-center gap-5 mb-6">
+        <Link className="action inline-flex" to={'/enquiry?line=engineering&item=' + encodeURIComponent('Manufacturer of interest: ' + m.companyName + ' — ')}>Enquire about this manufacturer</Link>
+        <Link className="inline-link" to="/rfq">Create a tracked RFQ</Link>
+      </div>
 
       {/* Risk / confidence banner */}
       <Card className={`mb-6 border ${risk.className}`}>

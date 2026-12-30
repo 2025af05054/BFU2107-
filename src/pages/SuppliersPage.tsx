@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { useSuppliersDirect } from "@/hooks/useSuppliers";
+import { useProductsDirect } from "@/hooks/useProducts";
 
 interface Supplier {
   id: string;
@@ -13,7 +13,6 @@ interface Supplier {
   description: string;
   location: string;
   categories: string[];
-  verified: boolean;
 }
 
 const PLACEHOLDER_COMPANY_NAME = 'Company Name Required';
@@ -22,31 +21,26 @@ const SuppliersPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   // Fetch suppliers from Supabase
-  const { data: suppliersData, isLoading, error } = useSuppliersDirect();
+  const { data: listings, isLoading, error } = useProductsDirect();
 
-  // Transform Supabase data to match Supplier interface using only real
-  // profile data (contact_info) - no fabricated ratings/orders/locations.
-  const suppliers: Supplier[] = useMemo(() => {
-    if (!suppliersData || !Array.isArray(suppliersData)) return [];
-
-    return suppliersData
-      .filter(supplier => supplier.company_name && supplier.company_name !== PLACEHOLDER_COMPANY_NAME)
-      .map(supplier => {
-        const contactInfo = (typeof supplier.contact_info === 'object' && supplier.contact_info !== null)
-          ? supplier.contact_info as any
-          : {};
-        return {
-          id: supplier.id,
-          name: supplier.company_name,
-          description: contactInfo.description || 'No description provided yet.',
-          location: contactInfo.address || 'Location not provided',
-          categories: Array.isArray(contactInfo.categories) && contactInfo.categories.length > 0
-            ? contactInfo.categories
-            : ['Uncategorized'],
-          verified: true,
-        };
-      });
-  }, [suppliersData]);
+  // A public supplier card appears with its first approved catalogue listing.
+  const suppliers = useMemo(() => {
+    const profiles = new Map<string,Supplier>();
+    for (const p of listings ?? []) {
+      const name = p.supplier.company_name;
+      if (!name || name === PLACEHOLDER_COMPANY_NAME || name === 'Unknown Supplier') continue;
+      const info = p.supplier.contact_info;
+      const profile: Supplier = profiles.get(p.supplier_id) ?? {
+        id:p.supplier_id, name,
+        description: typeof info?.description === 'string' ? info.description : 'View the product range for this supplier.',
+        location:typeof info?.address === 'string' ? info.address : 'Location on request',
+        categories:[],
+      };
+      if (p.category && !profile.categories.includes(p.category)) profile.categories.push(p.category);
+      profiles.set(p.supplier_id, profile);
+    }
+    return Array.from(profiles.values()).sort((a,b)=>a.name.localeCompare(b.name));
+  }, [listings]);
 
   const filteredSuppliers = useMemo(() => {
     return suppliers.filter(supplier => 
@@ -85,8 +79,8 @@ const SuppliersPage = () => {
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Verified Suppliers</h1>
-        <p className="text-muted-foreground">Connect with trusted suppliers and manufacturers from across India</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Supplier directory</h1>
+        <p className="text-muted-foreground">Explore company profiles and product ranges provided by suppliers.</p>
       </div>
 
       {/* Search and Stats */}
@@ -111,12 +105,12 @@ const SuppliersPage = () => {
           <Card className="shadow-card">
             <CardContent className="pt-6 text-center">
               <div className="text-3xl font-bold text-primary mb-1">{suppliers.length}</div>
-              <div className="text-muted-foreground">Verified Suppliers</div>
+              <div className="text-muted-foreground">Supplier directory</div>
             </CardContent>
           </Card>
           <Card className="shadow-card">
             <CardContent className="pt-6 text-center">
-              <div className="text-3xl font-bold text-secondary mb-1">
+              <div className="text-3xl font-bold text-primary mb-1">
                 {new Set(suppliers.flatMap(s => s.categories)).size}
               </div>
               <div className="text-muted-foreground">Categories</div>
@@ -125,17 +119,17 @@ const SuppliersPage = () => {
         </div>
       </div>
 
-      {/* Become a Supplier CTA */}
+      {/* Register as a supplier</Link> CTA */}
       <Card className="mb-8 gradient-hero text-white">
         <CardContent className="pt-6">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="mb-4 md:mb-0">
               <h3 className="text-xl font-bold mb-2">Are you a supplier or manufacturer?</h3>
-              <p className="text-white/90">Join our platform and connect with thousands of buyers looking for your products.</p>
+              <p className="text-white/90">Create a profile to share your capabilities and product range.</p>
             </div>
-            <Button variant="premium" size="lg" className="bg-white text-primary hover:bg-white/90">
+            <Button asChild variant="premium" size="lg" className="bg-white text-primary hover:bg-white/90"><Link to="/auth?join=supplier">
               <Users className="w-4 h-4 mr-2" />
-              Become a Supplier
+              Register as a supplier</Link>
             </Button>
           </div>
         </CardContent>
@@ -150,11 +144,7 @@ const SuppliersPage = () => {
                 <div className="w-16 h-16 rounded-lg bg-muted flex items-center justify-center text-xl font-bold text-muted-foreground">
                   {supplier.name.charAt(0).toUpperCase()}
                 </div>
-                {supplier.verified && (
-                  <Badge variant="secondary" className="bg-success/10 text-success">
-                    ✓ Verified
-                  </Badge>
-                )}
+
               </div>
               <CardTitle className="text-xl group-hover:text-primary transition-colors">
                 {supplier.name}
@@ -202,7 +192,7 @@ const SuppliersPage = () => {
           <CardContent className="text-center py-12">
             <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No Suppliers Found</h3>
-            <p className="text-muted-foreground">Try adjusting your search.</p>
+            <p className="text-muted-foreground">Try a different search or <Link className="inline-link" to="/enquiry">ask us to source a product</Link>.</p>
           </CardContent>
         </Card>
       )}

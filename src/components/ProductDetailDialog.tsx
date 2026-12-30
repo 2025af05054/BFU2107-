@@ -11,8 +11,7 @@ interface ProductDetailProduct {
   description: string;
   images: string[];
   supplier: string;
-  rating: number;
-  inStock: boolean;
+  inStock?: boolean;
   isWishlisted: boolean;
 }
 
@@ -91,7 +90,7 @@ export const ProductDetailDialog = ({
               </>
             )}
 
-            {!product.inStock && (
+            {product.inStock === false && (
               <Badge variant="destructive" className="absolute top-3 left-3">
                 Out of Stock
               </Badge>
@@ -104,7 +103,7 @@ export const ProductDetailDialog = ({
 
             <div className="flex items-center gap-2 mb-4">
               <Badge variant="secondary">{product.category}</Badge>
-              <span className="text-sm font-medium text-muted-foreground">⭐ {product.rating.toFixed(1)}</span>
+              {product.inStock == null && <span className="text-sm text-muted-foreground">Confirm availability with supplier</span>}
             </div>
 
             <p className="text-sm text-muted-foreground mb-6 whitespace-pre-line">{product.description}</p>
@@ -134,7 +133,7 @@ export const ProductDetailDialog = ({
                     onAddToRFQ(product);
                     onOpenChange(false);
                   }}
-                  disabled={!product.inStock}
+                  disabled={product.inStock === false}
                 >
                   <FileText className="w-4 h-4 mr-2" />
                   Add to RFQ

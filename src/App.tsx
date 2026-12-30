@@ -12,42 +12,41 @@ import IndustryHome from "./pages/IndustryHome";
 import CollectionPage from "./pages/CollectionPage";
 import Index from "./pages/Index";
 import HomePage from "./pages/HomePage";
-import RFQPage from "./pages/RFQPage";
-import ProductsPage from "./pages/ProductsPage";
-import SuppliersPage from "./pages/SuppliersPage";
-import SupplierProfilePage from "./pages/SupplierProfilePage";
-import SupplierPortfolioPage from "./pages/SupplierPortfolioPage";
-import ManufacturersPage from "./pages/ManufacturersPage";
-import ManufacturerProfilePage from "./pages/ManufacturerProfilePage";
-import CastingsPage from "./pages/CastingsPage";
-import AboutPage from "./pages/AboutPage";
-import SupportPage from "./pages/SupportPage";
-import TermsPage from "./pages/TermsPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import AboutPage, { HowItWorks } from "./pages/AboutPage";
+import SupportPage, { EnquiryPage } from "./pages/SupportPage";
 import NotFound from "./pages/NotFound";
-import RFQDashboard from "./pages/RFQDashboard";
-import OrderTracking from "./pages/OrderTracking";
-import QuoteDetailsPage from "./pages/QuoteDetailsPage";
-import AuthPage from "./pages/AuthPage";
-import ForgotPasswordPage from "./pages/ForgotPasswordPage";
-import ResetPasswordPage from "./pages/ResetPasswordPage";
-import AdminPanel from "./pages/AdminPanel";
-import AdminProductsPage from "./pages/AdminProductsPage";
-import AdminBulkProductImport from "./pages/AdminBulkProductImport";
-import AdminCategoriesPage from "./pages/AdminCategoriesPage";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminRFQManagement from "./pages/AdminRFQManagement";
-import AdminOrderManagement from "./pages/AdminOrderManagement";
-import AdminFilesPage from "./pages/AdminFilesPage";
-import AdminVendorImportPage from "./pages/AdminVendorImportPage";
-import SupplierDashboard from "./pages/SupplierDashboard";
-import RFQResponses from "./pages/RFQResponses";
-import UserDashboard from "./pages/UserDashboard";
-import SupplierUnifiedDashboard from "./pages/SupplierUnifiedDashboard";
-import SourcingAssistantPage from "./pages/SourcingAssistantPage";
-import SupplierProducts from "./pages/SupplierProducts";
-import CreateQuotePage from "./pages/CreateQuotePage";
 import { RoleBasedRoute } from "./components/RoleBasedRoute";
+
+const RFQPage = React.lazy(() => import("./pages/RFQPage"));
+const ProductsPage = React.lazy(() => import("./pages/ProductsPage"));
+const SuppliersPage = React.lazy(() => import("./pages/SuppliersPage"));
+const SupplierProfilePage = React.lazy(() => import("./pages/SupplierProfilePage"));
+const SupplierPortfolioPage = React.lazy(() => import("./pages/SupplierPortfolioPage"));
+const ManufacturersPage = React.lazy(() => import("./pages/ManufacturersPage"));
+const ManufacturerProfilePage = React.lazy(() => import("./pages/ManufacturerProfilePage"));
+const CastingsPage = React.lazy(() => import("./pages/CastingsPage"));
+const TermsPage = React.lazy(() => import("./pages/TermsPage"));
+const PrivacyPolicyPage = React.lazy(() => import("./pages/PrivacyPolicyPage"));
+const RFQDashboard = React.lazy(() => import("./pages/RFQDashboard"));
+const QuoteDetailsPage = React.lazy(() => import("./pages/QuoteDetailsPage"));
+const AuthPage = React.lazy(() => import("./pages/AuthPage"));
+const ForgotPasswordPage = React.lazy(() => import("./pages/ForgotPasswordPage"));
+const ResetPasswordPage = React.lazy(() => import("./pages/ResetPasswordPage"));
+const AdminPanel = React.lazy(() => import("./pages/AdminPanel"));
+const AdminProductsPage = React.lazy(() => import("./pages/AdminProductsPage"));
+const AdminBulkProductImport = React.lazy(() => import("./pages/AdminBulkProductImport"));
+const AdminCategoriesPage = React.lazy(() => import("./pages/AdminCategoriesPage"));
+const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
+const AdminRFQManagement = React.lazy(() => import("./pages/AdminRFQManagement"));
+const AdminOrderManagement = React.lazy(() => import("./pages/AdminOrderManagement"));
+const AdminFilesPage = React.lazy(() => import("./pages/AdminFilesPage"));
+const AdminVendorImportPage = React.lazy(() => import("./pages/AdminVendorImportPage"));
+const RFQResponses = React.lazy(() => import("./pages/RFQResponses"));
+const UserDashboard = React.lazy(() => import("./pages/UserDashboard"));
+const SupplierUnifiedDashboard = React.lazy(() => import("./pages/SupplierUnifiedDashboard"));
+const SourcingAssistantPage = React.lazy(() => import("./pages/SourcingAssistantPage"));
+const SupplierProducts = React.lazy(() => import("./pages/SupplierProducts"));
+const CreateQuotePage = React.lazy(() => import("./pages/CreateQuotePage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -67,6 +66,7 @@ const App: React.FC = () => {
         <BrowserRouter>
           <AuthProvider>
           <RFQCartProvider>
+            <React.Suspense fallback={<div role="status" className="frame py-16 text-muted-foreground">Loading page…</div>}>
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -84,6 +84,8 @@ const App: React.FC = () => {
               <Route path="/manufacturers" element={<Layout><ManufacturersPage /></Layout>} />
               <Route path="/manufacturers/:slug" element={<Layout><ManufacturerProfilePage /></Layout>} />
               <Route path="/castings" element={<Layout><CastingsPage /></Layout>} />
+              <Route path="/how-it-works" element={<Layout><HowItWorks /></Layout>} />
+              <Route path="/enquiry" element={<Layout><EnquiryPage /></Layout>} />
               <Route path="/about" element={<Layout><AboutPage /></Layout>} />
               <Route path="/support" element={<Layout><SupportPage /></Layout>} />
               <Route path="/terms" element={<Layout><TermsPage /></Layout>} />
@@ -115,8 +117,9 @@ const App: React.FC = () => {
               <Route path="/rfq/:id" element={<ProtectedRoute><Layout><QuoteDetailsPage /></Layout></ProtectedRoute>} />
               <Route path="/rfq-dashboard" element={<ProtectedRoute><Layout><RFQDashboard /></Layout></ProtectedRoute>} />
               <Route path="/quote/:id" element={<ProtectedRoute><Layout><QuoteDetailsPage /></Layout></ProtectedRoute>} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={<Layout><NotFound /></Layout>} />
             </Routes>
+            </React.Suspense>
           </RFQCartProvider>
           </AuthProvider>
         </BrowserRouter>

@@ -80,7 +80,7 @@ const CastingsPage = () => {
       <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading castings catalog...</p>
+          <p className="text-muted-foreground">Loading castings catalogue…</p>
         </div>
       </div>
     );
@@ -92,7 +92,7 @@ const CastingsPage = () => {
         <Card className="shadow-card">
           <CardContent className="text-center py-12">
             <h3 className="text-lg font-semibold mb-2 text-destructive">Error Loading Catalog</h3>
-            <p className="text-muted-foreground">Failed to load the castings catalog. Please try again later.</p>
+            <p className="text-muted-foreground">Failed to load the castings catalogue. Please try again later.</p>
           </CardContent>
         </Card>
       </div>
@@ -104,12 +104,10 @@ const CastingsPage = () => {
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
           <Package className="w-6 h-6 text-primary" />
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Castings Catalog</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Castings catalogue</h1>
         </div>
         <p className="text-muted-foreground max-w-3xl">
-          Real capability offerings sourced directly from verified casting manufacturers across India —
-          browse by material or process, then request a quote. These are custom-manufactured components,
-          so pricing depends on your drawing, spec, and quantity — not a fixed catalog price.
+          Compare casting capabilities by material, process and location. For pricing, add a part to your RFQ and include your specifications and quantity.
         </p>
       </div>
 
@@ -180,7 +178,7 @@ const CastingsPage = () => {
             onClick={() => setSelected(p)}
           >
             <CardHeader className="pb-3">
-              <CardTitle className="text-base leading-snug">{p.name}</CardTitle>
+              <CardTitle className="text-base leading-snug"><button className="text-left" onClick={()=>setSelected(p)}>{p.name}</button></CardTitle>
               <p className="text-sm text-muted-foreground">
                 {p.companyName} — {p.cluster}, {p.state}
               </p>
@@ -202,7 +200,7 @@ const CastingsPage = () => {
                 <Badge variant="outline" className={riskBadgeClass(p.riskLevel)}>
                   {p.riskLevel === "LOW" ? (
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3" /> Verified
+                      <ShieldCheck className="w-3 h-3" /> Research profile
                     </span>
                   ) : (
                     "Verify Before Order"
@@ -220,7 +218,7 @@ const CastingsPage = () => {
                   handleRequestQuote(p);
                 }}
               >
-                Request Quote
+                Add to RFQ
               </Button>
             </CardContent>
           </Card>
@@ -232,7 +230,7 @@ const CastingsPage = () => {
           <CardContent className="text-center py-12">
             <Package className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No Products Found</h3>
-            <p className="text-muted-foreground">Try adjusting your search or filters.</p>
+            <p className="text-muted-foreground">Change the filters or <Link className="inline-link" to="/enquiry?line=engineering">ask us to source a part</Link>.</p>
           </CardContent>
         </Card>
       )}
@@ -267,7 +265,10 @@ const CastingsPage = () => {
                 <p className="text-xs text-muted-foreground leading-relaxed">{selected.sourceNote}</p>
                 <p className="text-sm font-medium">Pricing: quote-based — depends on drawing, spec, and quantity.</p>
                 <div className="flex flex-col gap-2">
-                  <Button onClick={() => handleRequestQuote(selected)}>Request Quote</Button>
+                  <Button onClick={() => handleRequestQuote(selected)}>Add to RFQ</Button>
+                  <Button variant="outline" asChild>
+                    <Link to={'/enquiry?line=engineering&item=' + encodeURIComponent(selected.name + ' from ' + selected.companyName)}>Enquire without signing in</Link>
+                  </Button>
                   <Button variant="outline" asChild>
                     <Link to={`/manufacturers/${selected.vendorSlug}`}>
                       View Full Manufacturer Profile <ArrowRight className="w-4 h-4 ml-2" />
