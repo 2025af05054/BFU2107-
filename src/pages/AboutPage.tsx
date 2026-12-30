@@ -32,7 +32,7 @@ export default function AboutPage(){
         <p className="copy my-5">Our work starts with the details that matter for your product. For a pump housing, that might be an alloy and a tolerance. For a sideboard, it could be a finish sample and the packed size.</p>
         <Link to="/how-it-works" className="inline-link">See our sourcing process</Link>
       </div>
-      <figure><img className="rounded-xl" src="/industries/jodhpur.webp" alt="Cabinet assembly in a woodworking studio" width="1536" height="1024"/><figcaption className="mt-2 text-xs text-muted-foreground">AI-generated workshop illustration</figcaption></figure>
+      <figure><img className="rounded-xl" src="/industries/gurugram-office.jpg" alt="Steel flange and impeller beside wood samples and brassware in an Indian sourcing office" width="1536" height="1024"/><figcaption className="mt-2 text-xs text-muted-foreground">AI-generated illustration of a sourcing office in Gurugram</figcaption></figure>
     </section>
     <section className="grid md:grid-cols-2 mt-14 gap-6">
       {[
