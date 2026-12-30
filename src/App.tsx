@@ -8,6 +8,8 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { RFQCartProvider } from "@/contexts/RFQCartContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Layout from "@/components/Layout";
+import IndustryHome from "./pages/IndustryHome";
+import CollectionPage from "./pages/CollectionPage";
 import Index from "./pages/Index";
 import HomePage from "./pages/HomePage";
 import RFQPage from "./pages/RFQPage";
@@ -70,7 +72,11 @@ const App: React.FC = () => {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/" element={<Layout><Index /></Layout>} />
-              <Route path="/home" element={<Layout><HomePage /></Layout>} />
+              <Route path="/home" element={<Layout><IndustryHome /></Layout>} />
+              <Route path="/engineering" element={<Layout><HomePage /></Layout>} />
+              {["/furniture", "/handicrafts", "/furniture/jodhpur"].map(path =>
+                <Route key={path} path={path} element={<Layout><CollectionPage key={path} /></Layout>} />
+              )}
               <Route path="/products" element={<Layout><ProductsPage /></Layout>} />
               <Route path="/suppliers" element={<Layout><SuppliersPage /></Layout>} />
               <Route path="/suppliers/:id" element={<Layout><SupplierProfilePage /></Layout>} />

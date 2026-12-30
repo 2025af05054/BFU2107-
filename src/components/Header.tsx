@@ -28,17 +28,26 @@ const Header = () => {
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const cartCount = getCartCount();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path || (path === '/' && location.pathname === '/home');
 
+  const collection = /^\/(furniture|handicrafts)(\/|$)/.test(location.pathname);
+  const placeholder = collection ? 'Start a brief with a product name' : 'Search engineering products';
   const runSearch = (query: string) => {
     const trimmed = query.trim();
+    if (collection) {
+      navigate(location.pathname + (trimmed ? '?item=' + encodeURIComponent(trimmed) : '') + '#brief');
+      return;
+    }
     navigate(trimmed ? `/products?search=${encodeURIComponent(trimmed)}` : '/products');
   };
 
   const navItems = [
     { name: "Home", path: "/" },
     // { name: "Products", path: "/products" }, // hidden: no live data yet — re-add when product catalog has real inventory
-    { name: "Castings Catalog", path: "/castings" },
+    { name: "Engineering", path: "/engineering" },
+    { name: "Furniture", path: "/furniture" },
+    { name: "Handicrafts", path: "/handicrafts" },
+    { name: "Castings", path: "/castings" },
     // { name: "Suppliers", path: "/suppliers" }, // hidden: only placeholder/test accounts exist — re-add when real suppliers register
     { name: "Manufacturers", path: "/manufacturers" },
     { name: "About Us", path: "/about" },
@@ -85,7 +94,7 @@ const Header = () => {
           {/* Mobile menu trigger */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden shrink-0">
+              <Button variant="outline" size="icon" className="lg:hidden shrink-0">
                 <Menu className="w-5 h-5" />
               </Button>
             </SheetTrigger>
@@ -107,7 +116,7 @@ const Header = () => {
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                     <Input
-                      placeholder="Search products, suppliers..."
+                      placeholder={placeholder}
                       className="pl-10 bg-muted/50 border-muted"
                       value={mobileSearchQuery}
                       onChange={(e) => setMobileSearchQuery(e.target.value)}
@@ -193,17 +202,17 @@ const Header = () => {
               <span className="text-black font-bold text-base md:text-lg drop-shadow-sm">BFU</span>
             </div>
             <div className="hidden sm:block min-w-0">
-              <h1 className="text-lg md:text-xl font-bold text-foreground truncate">BUY FOR US</h1>
+              <p className="text-lg md:text-xl font-bold text-foreground truncate">BUY FOR US</p>
               <p className="text-xs text-muted-foreground truncate">Smart Sourcing Solutions</p>
             </div>
           </Link>
 
           {/* Search Bar - desktop only */}
-          <div className="hidden md:block flex-1 max-w-lg mx-8">
+          <div className="hidden lg:block flex-1 max-w-lg mx-8">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
               <Input
-                placeholder="Search products, suppliers, or categories..."
+                placeholder={placeholder}
                 className="pl-10 bg-muted/50 border-muted focus:bg-background transition-smooth"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -215,7 +224,7 @@ const Header = () => {
           </div>
 
           {/* Action Buttons - desktop */}
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden lg:flex items-center space-x-3">
             <Button variant="rfq" size="default" asChild>
               <Link to="/sourcing-assistant">
                 <Bell className="w-4 h-4 mr-2" />
@@ -277,7 +286,7 @@ const Header = () => {
           </div>
 
           {/* Action buttons - mobile: single account icon only, rest live in the drawer */}
-          <div className="flex md:hidden items-center shrink-0 gap-1">
+          <div className="flex lg:hidden items-center shrink-0 gap-1">
             {user && isCustomer() && (
               <Button variant="ghost" size="icon" className="relative" asChild>
                 <Link to="/rfq" aria-label="RFQ cart">
@@ -305,11 +314,11 @@ const Header = () => {
         </div>
 
         {/* Mobile search bar */}
-        <div className="md:hidden pb-3">
+        <div className="lg:hidden pb-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input
-              placeholder="Search products, suppliers..."
+              placeholder={placeholder}
               className="pl-10 h-11 rounded-full bg-muted/50 border-muted focus:bg-background transition-smooth"
               value={mobileSearchQuery}
               onChange={(e) => setMobileSearchQuery(e.target.value)}
@@ -321,7 +330,7 @@ const Header = () => {
         </div>
 
         {/* Mobile category chip strip */}
-        <div className="md:hidden flex items-center gap-2 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
+        <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -338,9 +347,9 @@ const Header = () => {
         </div>
 
         {/* Navigation - desktop only, mobile uses drawer */}
-        <nav className="hidden md:block border-t border-card-border">
-          <div className="flex items-center justify-between py-3">
-            <ul className="flex items-center space-x-8">
+        <nav className="hidden lg:block border-t border-card-border">
+          <div className="flex flex-wrap gap-3 items-center justify-between py-3">
+            <ul className="flex items-center flex-wrap gap-x-1 gap-y-3">
               {navItems.map((item) => (
                 <li key={item.name}>
                   <Link

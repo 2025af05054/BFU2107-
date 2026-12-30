@@ -7,8 +7,10 @@ const Footer = () => {
   const { user } = useAuth();
   const navigationLinks = [
     { name: "Home", path: "/" },
-    { name: "RFQ", path: "/rfq" },
-    { name: "Category", path: "/categories" },
+    { name: "Engineering", path: "/engineering" },
+    { name: "Furniture", path: "/furniture" },
+    { name: "Handicrafts", path: "/handicrafts" },
+    { name: "Engineering RFQ", path: "/rfq" },
     // { name: "Supplier", path: "/suppliers" }, // hidden: only placeholder/test accounts exist — re-add when real suppliers register
     { name: "About Us", path: "/about" },
     { name: "Support", path: "/support" },
@@ -33,8 +35,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Making sourcing smarter, faster, and more cost-effective for businesses 
-              while supporting small manufacturers and shopkeepers in India.
+              Connecting European buyers with Indian manufacturers of industrial components, furniture and handicrafts.
             </p>
           </div>
 
@@ -42,7 +43,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {navigationLinks.slice(0, 4).map((link) => (
+              {navigationLinks.slice(0, 5).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -59,7 +60,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Support & Legal</h4>
             <ul className="space-y-2">
-              {navigationLinks.slice(4).map((link) => (
+              {navigationLinks.slice(5).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}

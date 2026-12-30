@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "sonner";
-import heroImage from "@/assets/hero-b2b.jpg";
+
 import industriesImage from "@/assets/industries-showcase.jpg";
 import capabilitiesImage from "@/assets/manufacturing-capabilities.jpg";
 import qualityExportImage from "@/assets/quality-export-readiness.jpg";
@@ -157,10 +157,11 @@ const HomePage = () => {
             <div className="relative">
               <div className="absolute -inset-4 bg-accent/30 rounded-2xl blur-2xl opacity-40"></div>
               <img
-                src={heroImage}
-                alt="Industrial castings and machined parts ready for export to Europe"
+                src="/industries/engineering.webp" width={1536} height={1024}
+                alt="Illustration of a cast pump housing with a machined flange"
                 className="relative w-full h-auto rounded-2xl shadow-hover border border-background/10"
               />
+              <p className="relative mt-2 text-xs text-background/80">AI-generated casting illustration</p>
             </div>
           </div>
         </div>

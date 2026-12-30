@@ -30,4 +30,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url><loc>https://buyforus.in/engineering</loc></url>
+  <url><loc>https://buyforus.in/furniture</loc></url>
+  <url><loc>https://buyforus.in/handicrafts</loc></url>
+  <url><loc>https://buyforus.in/furniture/jodhpur</loc></url>
 </urlset>
