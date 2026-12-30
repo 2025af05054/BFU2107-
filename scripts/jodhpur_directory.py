@@ -87,6 +87,10 @@ if profiles:
     sheet('Product index','Filter by product or supplier for sourcing. These are public examples, not stock or price commitments.',
     ['ID','Product','Manufacturer','Profile','Email'],[10,36,44,27,42],
     [[p['id'],item,p['name'],('View profile',base+'/'+str(p['id'])),p['email'] or 'Not confirmed'] for p in profiles for item in p['products']])
+    assert all(check(c['url']) and c['label'] for p in profiles for c in p['catalogues'])
+    sheet('Catalogues','Select a link to browse the manufacturer’s range. Some websites require sign-in. Use the email link to request the latest catalogue.',
+    ['ID','Manufacturer','Catalogue or collection','URL','Request by email'],[10,38,44,85,40],
+    [[p['id'],p['name'],(c['label'],c['url']) if c else 'Email request only',(c['url'],c['url']) if c else '',(p['email'],'mailto:'+p['email']) if p['email'] else ''] for p in profiles for c in (p['catalogues'] or [None])])
     sheet('Sources','Evidence is company-published unless otherwise indicated. No independent factory audit or confirmation of export eligibility is implied.',
     ['ID','Publisher','Research date','Source URL'],[10,38,22,95],
     [['Market','EPCH exhibitor directory','2026-12-30',('https://handicraftsexpo.epch.in/exhibitorlist.pdf',)*2]]+[[p['id'],p['name'],p['checked'],(url,url)] for p in profiles for url in dict.fromkeys(p['sources'])])

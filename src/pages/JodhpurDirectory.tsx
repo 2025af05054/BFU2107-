@@ -20,6 +20,23 @@ function Profile({supplier, back}: { supplier: typeof suppliers[number]; back:st
     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 my-8">
       <div className="min-w-0">
         <p className="text-lg copy">{p.description}</p>
+        <section className="mt-6 rounded-xl border p-5">
+          <h2 className="font-semibold text-xl">Product catalogue</h2>
+          {p.catalogues.length > 0 ? (
+            <div className="flex flex-wrap gap-2 mt-3">
+              {p.catalogues.map(({label, url}) => (
+                <a key={url} data-catalogue href={url} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-accent text-black hover:bg-black hover:text-white rounded-md px-4 py-3 text-sm font-semibold">
+                  {label}<ExternalLink size={16} className="shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          ) : <p className="copy mt-2">No working public catalogue found.</p>}
+          {p.email && <a className="inline-flex items-center gap-2 mt-4 text-sm underline underline-offset-4"
+            href={'mailto:'+p.email+'?subject='+encodeURIComponent('Latest product catalogue request for '+p.name)}>
+            <Mail size={16} aria-hidden="true" />Request catalogue by email
+          </a>}
+        </section>
         <h2 className="font-semibold text-xl mt-8 mb-4">Products</h2>
         <ul className="grid sm:grid-cols-2 gap-x-6">{p.products.map(item=><li key={item} className="border-t py-3 flex gap-3 items-center">
           <span className="h-2 w-2 shrink-0 bg-accent rounded-full"/>{item}</li>)}</ul>

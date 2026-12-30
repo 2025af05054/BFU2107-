@@ -29,7 +29,13 @@
     "sources": [
       "https://www.sohanhandicrafts.com/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Product gallery",
+        "url": "https://www.sohanhandicrafts.com/gallery.php"
+      }
+    ]
   },
   {
     "id": 2,
@@ -62,7 +68,13 @@
       "https://appuartandhandicrafts.com/contact-us/",
       "https://appuartandhandicrafts.com/catalogue/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Online catalogue",
+        "url": "https://appuartandhandicrafts.com/catalogue/"
+      }
+    ]
   },
   {
     "id": 3,
@@ -89,7 +101,17 @@
       "https://nakodaexports.in/contact-us/",
       "https://nakodaexports.in/almirah/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Almirahs",
+        "url": "https://nakodaexports.in/almirah/"
+      },
+      {
+        "label": "Full catalogue · password required",
+        "url": "https://nakodaexports.in/catalogue-1/"
+      }
+    ]
   },
   {
     "id": 4,
@@ -123,7 +145,13 @@
       "https://amitartexports.com/contact.php",
       "https://amitartexports.com/wholesale.php"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Furniture catalogue",
+        "url": "https://amitartexports.com/products.php"
+      }
+    ]
   },
   {
     "id": 5,
@@ -158,7 +186,13 @@
       "https://www.pearlartexports.com/contact",
       "https://www.pearlartexports.com/custom-manufacturing"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Collections",
+        "url": "https://www.pearlartexports.com/collections"
+      }
+    ]
   },
   {
     "id": 6,
@@ -192,7 +226,13 @@
       "https://www.shreenemiartexports.com/sheesham-iron-jali-furniture-.html",
       "https://www.shreenemiartexports.com/wooden-bar-cabinet-2532323.html"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Sheesham and iron furniture",
+        "url": "https://www.shreenemiartexports.com/sheesham-iron-jali-furniture-.html"
+      }
+    ]
   },
   {
     "id": 7,
@@ -223,7 +263,13 @@
       "https://www.indicraft.co.in/index.php?route=Contact-Us",
       "https://www.indicraft.co.in/index.php?route=Our-Story"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Collections on company homepage",
+        "url": "https://indicraft.co.in/"
+      }
+    ]
   },
   {
     "id": 8,
@@ -257,7 +303,13 @@
       "https://www.arihantart.com/about.html",
       "https://www.arihantart.com/jodhpur/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Product gallery",
+        "url": "https://www.arihantart.com/photo-gallery.html"
+      }
+    ]
   },
   {
     "id": 9,
@@ -292,7 +344,8 @@
       "https://jankiudyog.in/contact",
       "https://jankiudyog.in/products"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": []
   },
   {
     "id": 10,
@@ -326,7 +379,13 @@
       "https://sunriseartexports.com/contact-us/",
       "https://sunriseartexports.com/wooden-furniture-exporters/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Furniture collections",
+        "url": "https://sunriseartexports.com/collections/furniture-collections"
+      }
+    ]
   },
   {
     "id": 11,
@@ -360,7 +419,13 @@
       "https://handicraftsvillage.com/contact-us/",
       "https://handicraftsvillage.com/about-us/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Hotel furniture",
+        "url": "https://handicraftsvillage.com/hotel-furniture-manufacturers-exporters-in-india/"
+      }
+    ]
   },
   {
     "id": 12,
@@ -394,7 +459,13 @@
       "https://royalartexports.com/contact/",
       "https://royalartexports.com/product-category/stools/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Browse products",
+        "url": "https://royalartexports.com/shops/"
+      }
+    ]
   },
   {
     "id": 13,
@@ -429,7 +500,13 @@
       "https://www.thegloballiving.com/contact-us/",
       "https://www.thegloballiving.com/dining/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Product catalogue (PDF)",
+        "url": "https://www.thegloballiving.com/wp-content/uploads/2026/03/Global-Living-Product-Catalog.pdf.pdf"
+      }
+    ]
   },
   {
     "id": 14,
@@ -463,7 +540,13 @@
       "https://ccfdju.com/contact-us/",
       "https://ccfdju.com/contract-grade/"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Indoor furniture",
+        "url": "https://ccfdju.com/indoor-room-category/"
+      }
+    ]
   },
   {
     "id": 15,
@@ -498,7 +581,13 @@
       "https://artisansjodhpur.com/contact",
       "https://artisansjodhpur.com/products"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Wholesale catalogue",
+        "url": "https://artisansjodhpur.com/products"
+      }
+    ]
   },
   {
     "id": 16,
@@ -533,7 +622,13 @@
       "https://joharihandicrafts.com/boxes/",
       "https://ihgfdelhifair.in/autumn/fairdirectory/?alpha=J"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Browse products",
+        "url": "https://joharihandicrafts.com/products/"
+      }
+    ]
   },
   {
     "id": 17,
@@ -563,7 +658,13 @@
       "https://www.curiojodhpur.com/contactus.aspx",
       "https://www.curiojodhpur.com/companyprofile.aspx"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Catalogue · sign-in may be required",
+        "url": "https://www.curiojodhpur.com/catalogue.aspx"
+      }
+    ]
   },
   {
     "id": 18,
@@ -596,7 +697,17 @@
       "https://www.jjformart.com/About-company-jj-formart-jodhpur-handicrafts.aspx",
       "https://www.jjformart.com/Contact-us-jjformart-jodhpur-handicrafts.aspx"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Garden furniture · sign-in required",
+        "url": "https://jjformart.com/Products-jj-form-art-jodhpur.aspx?catid=34"
+      },
+      {
+        "label": "Living room · sign-in required",
+        "url": "https://jjformart.com/Products-jj-form-art-jodhpur.aspx?catid=21"
+      }
+    ]
   },
   {
     "id": 19,
@@ -629,7 +740,13 @@
       "https://www.assumeexports.com/contactus.aspx",
       "https://www.assumeexports.com/gallary.aspx"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Catalogue downloads",
+        "url": "https://www.assumeexports.com/catalogue.aspx"
+      }
+    ]
   },
   {
     "id": 20,
@@ -666,6 +783,16 @@
       "https://aainaart.com/diningtables.aspx",
       "https://aainaart.com/coffeetables.aspx"
     ],
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "catalogues": [
+      {
+        "label": "Dining tables",
+        "url": "https://aainaart.com/diningtables.aspx"
+      },
+      {
+        "label": "Coffee tables",
+        "url": "https://aainaart.com/coffeetables.aspx"
+      }
+    ]
   }
 ]
