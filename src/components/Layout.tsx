@@ -1,3 +1,4 @@
+import { families } from '@/lib/engineering';
 import WorkspaceNav from "./WorkspaceNav";
 import { ReactNode, useEffect, useLayoutEffect } from "react";
 import Header from "./Header";
@@ -17,6 +18,7 @@ const pages: Record<string, [string, string]> = {
   "/terms": ["Terms", "BUY FOR US terms and conditions."],
   "/policy": ["Privacy", "BUY FOR US privacy policy."],
   "/home": ["Sourcing from India", "Explore industrial parts, furniture and handcrafted décor from India."],
+  ...Object.fromEntries(families.map(f => ['/engineering/'+f.slug, [f.title+' from India', f.summary+'. Request a quote, inspection and delivery to Europe.'] as [string,string]])),
   "/engineering": ["Engineering & Metals", "Source castings, forgings and CNC-machined components from India."],
   "/furniture": ["Furniture & Handicrafts", "Enquire about Indian furniture and handcrafted décor for wholesale and hospitality."],
   "/handicrafts": ["Indian handicrafts", "Source handmade wooden accessories and metal décor for retailers."],

@@ -96,7 +96,8 @@ const ManufacturersPage = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Indian foundries</h1>
         </div>
         <p className="text-muted-foreground">
-          Researched casting manufacturer profiles across India's major foundry clusters — materials,
+          <Link className="inline-link" to="/engineering">Explore all engineering categories</Link><br/>
+          Provisional casting manufacturer profiles across India's major foundry clusters — materials,
           capacity and reported certifications. Confirm current documents before ordering.
         </p>
       </div>

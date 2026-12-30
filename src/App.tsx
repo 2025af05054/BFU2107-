@@ -74,7 +74,7 @@ const App: React.FC = () => {
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/" element={<Layout><Index /></Layout>} />
               <Route path="/home" element={<Layout><IndustryHome /></Layout>} />
-              <Route path="/engineering" element={<Layout><HomePage /></Layout>} />
+              <Route path="/engineering/:category?" element={<Layout><HomePage /></Layout>} />
               <Route path="/furniture/jodhpur/manufacturers/:id?" element={<Layout><JodhpurDirectory /></Layout>} />
               {["/furniture", "/handicrafts", "/furniture/jodhpur"].map(path =>
                 <Route key={path} path={path} element={<Layout><CollectionPage key={path} /></Layout>} />

@@ -107,7 +107,8 @@ const CastingsPage = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Castings catalogue</h1>
         </div>
         <p className="text-muted-foreground max-w-3xl">
-          Compare casting capabilities by material, process and location. For pricing, add a part to your RFQ and include your specifications and quantity.
+          <Link className="inline-link" to="/engineering/castings">Casting processes and specifications</Link><br/>
+          These examples are provisional. Confirm the manufacturer and capability before ordering. For pricing, add a part to your RFQ and include your specifications and quantity.
         </p>
       </div>
 

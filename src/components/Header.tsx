@@ -1,3 +1,4 @@
+import { families } from '@/lib/engineering';
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, User } from "lucide-react";
@@ -41,7 +42,11 @@ export default function Header() {
     ...(role === 'customer' ? [{path:'/rfq',title:'Create an RFQ'},{path:'/rfq-dashboard',title:'Track requests'}] : []),
     {path:'/sourcing-assistant',title:'Sourcing assistant'},
   ];
-  const destination = pathname.startsWith('/furniture') || pathname === '/handicrafts' ? pathname + search + '#brief' : '/enquiry';
+  const family = families.find(f => pathname === '/engineering/' + f.slug);
+  const engineering = pathname.startsWith('/engineering') || ['/castings','/manufacturers'].includes(pathname);
+  const destination = engineering
+    ? '/enquiry?line=engineering&item=' + encodeURIComponent(family?.title || '')
+    : pathname.startsWith('/furniture') || pathname === '/handicrafts' ? pathname + search + '#brief' : '/enquiry';
   const groups: [string,typeof company][] = [['Industries',industries],['Catalogues',resources],['Company',company],['Account',user?account:[{title:'Sign in or register',path:'/auth'}]]];
   return <header className="border-b border-black bg-black text-white relative z-30">
     <a className="sr-only focus:not-sr-only" href="#main">Skip to content</a>

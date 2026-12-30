@@ -3,7 +3,7 @@ export const industries = [
     path: '/engineering', image: 'engineering', title: 'Engineering & Metals',
     summary: 'Pumps, castings, fasteners, machined parts and metal fabrication.',
     alt: 'A pump and motor, valve casting, welded steel frame, gear, shaft and fasteners',
-    links: [['Castings catalogue','/castings'],['Find a manufacturer','/manufacturers']],
+    links: [['Browse engineering categories','/engineering'],['Indian foundries','/manufacturers']],
   },
   {
     path: '/furniture', image: 'furniture', title: 'Furniture & Handicrafts',
@@ -13,6 +13,7 @@ export const industries = [
   },
 ];
 export const resources = [
+  {path:'/engineering', title:'Engineering categories'},
   {path:'/castings', title:'Castings catalogue'},
   {path:'/manufacturers', title:'Indian foundries'},
   {path:'/furniture/jodhpur/manufacturers', title:'Jodhpur manufacturers'},
