@@ -18,7 +18,7 @@ export function Brand() {
 function MenuLinks({name, items}: {name:string; items:{path:string; title:string}[]}) {
   const { pathname } = useLocation();
   return <DropdownMenu>
-    <DropdownMenuTrigger className={'inline-flex items-center gap-1 py-3 hover:text-[#9f4b25] ' + (items.some(i => i.path === pathname) ? 'underline underline-offset-8' : '')}>
+    <DropdownMenuTrigger className={'inline-flex items-center gap-1 py-3 hover:text-accent ' + (items.some(i => i.path === pathname) ? 'underline underline-offset-8' : '')}>
       {name}<ChevronDown size={15}/>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="start" className="min-w-56 p-2">
@@ -43,15 +43,15 @@ export default function Header() {
   ];
   const destination = pathname.startsWith('/furniture') || pathname === '/handicrafts' ? pathname + search + '#brief' : '/enquiry';
   const groups: [string,typeof company][] = [['Industries',industries],['Catalogues',resources],['Company',company],['Account',user?account:[{title:'Sign in or register',path:'/auth'}]]];
-  return <header className="border-b bg-white text-primary relative z-30">
+  return <header className="border-b border-black bg-black text-white relative z-30">
     <a className="sr-only focus:not-sr-only" href="#main">Skip to content</a>
     <div className="frame h-[72px] flex items-center justify-between gap-3">
       <Brand/>
       <nav aria-label="Main navigation" className="hidden xl:flex gap-7 items-center text-sm font-medium">
         <MenuLinks name="Industries" items={industries}/>
         <MenuLinks name="Catalogues" items={resources}/>
-        <NavLink className="hover:underline underline-offset-8" to="/manufacturers">Manufacturers</NavLink>
-        {company.slice(0,2).map(i=><NavLink key={i.path} to={i.path} className="hover:underline underline-offset-8">{i.title}</NavLink>)}
+        <NavLink className="hover:text-accent underline-offset-8" to="/manufacturers">Manufacturers</NavLink>
+        {company.slice(0,2).map(i=><NavLink key={i.path} to={i.path} className="hover:text-accent underline-offset-8">{i.title}</NavLink>)}
       </nav>
       <div className="flex items-center gap-3 sm:gap-5">
         {user && <QuoteNotification/>}
@@ -67,7 +67,7 @@ export default function Header() {
         </div>
         <Link className="action hidden sm:inline-flex" to={destination}>Start an enquiry <ArrowUpRight size={17}/></Link>
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger aria-label="Open navigation" className="xl:hidden p-2"><Menu/></SheetTrigger>
+          <SheetTrigger aria-label="Open navigation" className="xl:hidden p-2 text-accent"><Menu/></SheetTrigger>
           <SheetContent className="overflow-y-auto">
             <SheetTitle>BUY FOR US</SheetTitle>
             <nav className="flex flex-col mt-5" aria-label="Mobile navigation" onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>

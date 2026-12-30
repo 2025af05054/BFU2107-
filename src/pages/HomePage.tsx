@@ -5,12 +5,12 @@ import { useAuth } from '@/contexts/AuthContext';
 export default function HomePage(){
   const {user}=useAuth();
   return <>
-    <section className="bg-[#edf2f2]">
+    <section className="bg-muted">
       <div className="frame section-space grid lg:grid-cols-2 gap-10 items-center">
         <div>
-          <p className="eyebrow">Engineering & metals</p>
+          <p className="eyebrow">Engineering & Metals</p>
           <h1 className="display my-5">Components made to your drawing</h1>
-          <p className="copy text-lg">Source castings, forgings and CNC-machined parts from Indian manufacturers. Start with a material grade, dimensions and batch size.</p>
+          <p className="copy text-lg">Source pumps, castings, fasteners, fabricated assemblies and CNC-machined parts from Indian manufacturers. Start with a material grade, dimensions and batch size.</p>
           <div className="mt-7 flex flex-wrap gap-5 items-center">
             <Link className="action inline-flex" to="/castings">Browse castings <ArrowRight size={16}/></Link>
             <Link className="inline-link" to="/manufacturers">Find a manufacturer</Link>
@@ -21,9 +21,12 @@ export default function HomePage(){
     </section>
     <section className="frame section-space">
       <h2 className="display">What to include in your RFQ</h2>
-      <div className="my-9 grid md:grid-cols-3 gap-7">
+      <div className="my-9 grid md:grid-cols-2 gap-7">
         {[
           ['Castings','Specify the alloy, casting process, part weight and any machining or pressure test requirements.'],
+          ['Pumps and valves','Share the flow, pressure, operating conditions, connection sizes and material requirements.'],
+          ['Fasteners','Specify the thread, size, strength grade, surface coating and order quantity.'],
+          ['Metal fabrication','Send the metal grade, thickness, bends, welding details and required surface treatment.'],
           ['Forgings','Include the steel grade, finished dimensions, heat treatment and annual demand.'],
           ['CNC machining','List critical tolerances, surface finish, batch quantity and inspection documents.'],
         ].map(([name,text])=><div className="pt-5 border-t" key={name}><h3 className="text-xl font-semibold mb-3">{name}</h3><p className="copy">{text}</p></div>)}

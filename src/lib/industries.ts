@@ -1,7 +1,16 @@
 export const industries = [
-  { path: '/engineering', image: 'engineering', title: 'Engineering & metals', summary: 'Castings, forgings and machined components', action: 'Browse castings', to: '/castings' },
-  { path: '/furniture', image: 'furniture', title: 'Furniture', summary: 'Solid wood, metal and made-to-order collections', action: 'Request furniture samples', to: '/furniture?request=Sample#brief' },
-  { path: '/handicrafts', image: 'handicrafts', title: 'Handicrafts', summary: 'Handmade woodware, brass and home accessories', action: 'Request a craft catalogue', to: '/handicrafts?request=Catalogue#brief' },
+  {
+    path: '/engineering', image: 'engineering', title: 'Engineering & Metals',
+    summary: 'Pumps, castings, fasteners, machined parts and metal fabrication.',
+    alt: 'A pump and motor, valve casting, welded steel frame, gear, shaft and fasteners',
+    links: [['Castings catalogue','/castings'],['Find a manufacturer','/manufacturers']],
+  },
+  {
+    path: '/furniture', image: 'furniture', title: 'Furniture & Handicrafts',
+    summary: 'Solid wood furniture, handcrafted brassware and home décor.',
+    alt: 'A mango wood sideboard, cane chair and coffee table with brass vessels and carved woodwork',
+    links: [['Explore handicrafts','/handicrafts'],['Jodhpur furniture','/furniture/jodhpur']],
+  },
 ];
 export const resources = [
   {path:'/castings', title:'Castings catalogue'},

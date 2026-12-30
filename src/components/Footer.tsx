@@ -4,7 +4,7 @@ import { Brand } from "./Header";
 
 export default function Footer() {
   const groups = { Industries: industries, Catalogues: resources, Company: [...company,{path:'/auth?join=supplier',title:'Register as a supplier'}] };
-  return <footer className="bg-[#103a34] text-white">
+  return <footer className="bg-black text-white">
     <div className="frame">
       <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] py-14 gap-8">
         <div className="col-span-2 lg:col-span-1">
@@ -14,7 +14,7 @@ export default function Footer() {
           <a className="block mt-2" href="tel:+919653987673">+91 96539 87673</a>
         </div>
         {Object.entries(groups).map(([title,items])=><div key={title}>
-          <h2 className="font-semibold mb-4">{title}</h2>
+          <h2 className="font-semibold text-accent mb-4">{title}</h2>
           {items.map(i=><Link className="block w-fit text-sm py-1.5 text-white/80 hover:underline" key={i.path} to={i.path}>{i.title}</Link>)}
         </div>)}
       </div>

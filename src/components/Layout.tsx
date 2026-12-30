@@ -17,8 +17,8 @@ const pages: Record<string, [string, string]> = {
   "/terms": ["Terms", "BUY FOR US terms and conditions."],
   "/policy": ["Privacy", "BUY FOR US privacy policy."],
   "/home": ["Sourcing from India", "Explore industrial parts, furniture and handcrafted décor from India."],
-  "/engineering": ["Engineering & metals", "Source castings, forgings and CNC-machined components from India."],
-  "/furniture": ["Wholesale furniture", "Enquire about Indian wood and metal furniture for wholesale and hospitality."],
+  "/engineering": ["Engineering & Metals", "Source castings, forgings and CNC-machined components from India."],
+  "/furniture": ["Furniture & Handicrafts", "Enquire about Indian furniture and handcrafted décor for wholesale and hospitality."],
   "/handicrafts": ["Indian handicrafts", "Source handmade wooden accessories and metal décor for retailers."],
   "/furniture/jodhpur": ["Jodhpur furniture", "Plan a Jodhpur furniture enquiry covering materials, sampling and export packing."],
 };

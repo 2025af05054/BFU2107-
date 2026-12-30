@@ -12,7 +12,7 @@ export function Process() {
         { icon: Factory, name:'Review a manufacturer', text:'Compare the proposed process, sample options and relevant supplier documents against your specifications.' },
         { icon: PackageCheck, name:'Agree on the order', text:'Confirm price, lead time, inspection criteria, packing and shipping responsibilities in writing before production.' },
       ].map(({icon: Icon,name,text},i)=><li key={name} className="border-t pt-5">
-        <div className="flex items-center justify-between text-[#94603b]"><Icon size={26} strokeWidth={1.5}/><span className="text-sm">0{i+1}</span></div>
+        <div className="flex items-center justify-between text-black"><Icon className="bg-accent rounded-md p-2" size={42} strokeWidth={1.6}/><span className="text-sm">0{i+1}</span></div>
         <h3 className="text-xl font-semibold mt-5 mb-2">{name}</h3><p className="copy">{text}</p>
       </li>)}
     </ol>
@@ -21,46 +21,40 @@ export function Process() {
 
 export default function IndustryHome(){
   return <>
-    <section className="bg-[#f5f2eb]">
-      <div className="frame grid items-center lg:grid-cols-[.96fr_1.04fr] gap-8 lg:gap-14 py-9 lg:py-14">
-        <div>
-          <p className="eyebrow">B2B sourcing · India to Europe</p>
-          <h1 className="display mt-6">Your sourcing<br/>team <em className="text-[#a24e2c]">in India.</em></h1>
-          <p className="copy mt-6 max-w-lg text-lg">Find Indian manufacturers for precision components, furniture and handicrafts. Get help with supplier selection, samples and quotations for your European business.</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
-            <Link to="/enquiry" className="action inline-flex">Request a quote <ArrowRight size={18}/></Link>
-            <Link to="/how-it-works" className="inline-link">How sourcing works</Link>
-          </div>
-        </div>
-        <img fetchPriority="high" src="/industries/materials.webp" width="1536" height="1024" alt="Illustration of a cast pump housing, hammered brass bowl and fluted wooden cabinet" className="w-full lg:aspect-[1.28] object-cover rounded-xl"/>
+    <section className="frame pt-8 sm:pt-12 pb-9">
+      <div className="text-center">
+        <p className="eyebrow">B2B sourcing · India to Europe</p>
+        <h1 className="mt-3 font-bold tracking-[-.05em] text-[clamp(2.1rem,4.3vw,4rem)] leading-[1.08]">What are you sourcing?</h1>
+        <p className="copy mt-3 sm:text-lg">Explore Indian manufacturers and request a quote for your next order.</p>
       </div>
-    </section>
-    <section className="frame section-space">
-      <div className="flex flex-wrap justify-between items-end gap-4 mb-7">
-        <h2 className="display">What are you sourcing?</h2>
-        <Link to="/manufacturers" className="inline-link">Find a foundry <ArrowUpRight size={16}/></Link>
-      </div>
-      <div className="grid md:grid-cols-3 gap-7">
-        {industries.map(i=><article key={i.path}>
-          <Link to={i.path} className="block group">
-            <div className="overflow-hidden rounded-lg"><img width={1536} height={1024} className="w-full motion-safe:transition-transform duration-500 group-hover:scale-105" src={'/industries/'+i.image+'.webp'} alt=""/></div>
-            <h3 className="flex justify-between items-center gap-2 mt-5 text-xl lg:text-2xl font-semibold tracking-tight">{i.title}<ArrowUpRight size={20}/></h3>
-            <p className="copy mt-1">{i.summary}</p>
+      <div className="grid md:grid-cols-2 gap-7 md:gap-5 lg:gap-8 mt-8 lg:mt-10">
+        {industries.map(line=><article key={line.path} className="rounded-xl border overflow-hidden bg-white shadow-card">
+          <Link to={line.path} className="block group focus-visible:outline-offset-[-4px]">
+            <div className="flex items-center justify-between gap-2 py-4 px-4 lg:px-6 bg-black text-white">
+              <h2 className="text-[clamp(1.1rem,2vw,1.8rem)] leading-tight font-semibold">{line.title}</h2>
+              <span className="bg-accent text-black rounded-full p-2 motion-safe:transition-transform group-hover:rotate-45"><ArrowUpRight size={20} aria-hidden/></span>
+            </div>
+            <div className="overflow-hidden">
+              <img src={'/industries/'+line.image+'-range.webp'}
+                srcSet={'/industries/'+line.image+'-range-small.webp 768w, /industries/'+line.image+'-range.webp 1536w'}
+                sizes="(max-width: 767px) 94vw, (max-width: 1440px) 44vw, 624px"
+                width={1536} height={1024} alt={line.alt}
+                className="w-full motion-safe:transition-transform duration-500 group-hover:scale-[1.025]"/>
+            </div>
+            <p className="copy pt-4 px-4 lg:px-6">{line.summary}</p>
           </Link>
-          <Link className="inline-link mt-4" to={i.to}>{i.action}</Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 px-4 lg:px-6 pt-3 pb-6">
+            {line.links.map(([title,to])=><Link key={to} className="inline-link" to={to}>{title}<ArrowUpRight size={15}/></Link>)}
+          </div>
         </article>)}
       </div>
-      <p className="mt-6 text-xs text-muted-foreground">AI-generated examples illustrate sourcing categories. Product specifications and availability are confirmed by enquiry.</p>
+      <p className="text-xs text-muted-foreground mt-4 text-center">AI-generated examples illustrate the range. Confirm specifications and availability by enquiry.</p>
     </section>
-    <section className="bg-[#123f38] text-white">
-      <div className="frame grid md:grid-cols-2 items-center gap-8 lg:gap-16 py-12">
-        <img loading="lazy" src="/industries/jodhpur.webp" width="1536" height="1024" alt="Illustration of a craftsperson fitting a drawer" className="rounded-lg"/>
-        <div>
-          <p className="uppercase text-xs tracking-[.17em] text-[#f2c096]">Regional focus · Rajasthan</p>
-          <h2 className="display text-white my-5">Furniture from Jodhpur</h2>
-          <p className="max-w-md text-white/80 leading-7">Planning a private-label collection? Specify the wood, joinery and finish, then discuss samples and packed dimensions before placing a bulk order.</p>
-          <Link className="mt-6 inline-flex items-center gap-3 border-b pb-1" to="/furniture/jodhpur">Explore Jodhpur <ArrowRight size={18}/></Link>
-        </div>
+    <section className="bg-accent">
+      <div className="frame flex flex-wrap items-center justify-between gap-6 py-8">
+        <div><h2 className="font-semibold text-2xl">Have a specific product in mind?</h2>
+          <p className="mt-1">Share the specifications, quantity and delivery destination with our team.</p></div>
+        <Link to="/enquiry" className="bg-black text-white font-semibold py-3 px-5 rounded-lg inline-flex items-center gap-4">Request a quote <ArrowRight size={18}/></Link>
       </div>
     </section>
     <Process/>

@@ -4,13 +4,13 @@ import { ArrowDown, ArrowUpRight, Copy, Mail } from "lucide-react";
 
 const collections = [
   {
-    path: "/furniture", image: "furniture", title: "Furniture",
-    alt: "Fluted wooden sideboard on slender iron legs",
-    intro: "Source solid wood and metal furniture from India for retail collections, hospitality projects and private labels.",
+    path: "/furniture", image: "furniture-range", title: "Furniture & Handicrafts",
+    alt: "Wooden sideboard, cane chair and table with handmade brass and carved wood accessories",
+    intro: "Source solid wood and metal furniture, handmade brassware and carved home accessories from India for retail collections, hospitality projects and private labels.",
     groups: [
       ["Dining", "Tables, benches and chairs in matching finishes."],
       ["Storage", "Sideboards, cabinets and shelving with custom hardware."],
-      ["Wood & metal", "Mango wood desks, consoles and iron-framed seating."],
+      ["Handicrafts", "Hammered brassware, carved trays, decorative vessels and tabletop accessories."],
     ],
     example: "80 mango wood sideboards, 160 × 45 × 80 cm, matte finish. Sample first, then flat-pack delivery to Rotterdam.",
   },
@@ -88,7 +88,7 @@ export function Enquiry({ collection, support = false }: { collection: {title:st
             value={message} onChange={e => setMessage(e.target.value)} />
         </label>
         <div className="flex flex-wrap gap-3">
-          <button type="submit" className="inline-flex items-center gap-2 bg-stone-900 text-white rounded-md py-3 px-5"><Mail size={18}/>Open email app</button>
+          <button type="submit" className="inline-flex items-center gap-2 bg-black text-white rounded-md py-3 px-5"><Mail size={18}/>Open email app</button>
           <button type="submit" value="copy" className="inline-flex items-center gap-2 border border-stone-400 rounded-md py-3 px-5"><Copy size={18}/>Copy brief</button>
         </div>
         <p role="status">{status}</p>
@@ -104,16 +104,16 @@ export function Enquiry({ collection, support = false }: { collection: {title:st
 export default function CollectionPage() {
   const { pathname, search } = useLocation();
   const item = collections.find(c => c.path === pathname.toLowerCase().replace(/\/+$/, "")) ?? collections[0];
-  const accent = item.image === "handicrafts" ? "bg-[#914629]" : "bg-primary";
+
   return (
-    <div className="bg-[#faf8f3]">
+    <div className="bg-white">
       <div className="frame section-space">
         <section className="grid items-center gap-8 lg:grid-cols-[4fr_5fr] lg:gap-16">
           <div>
-            <p className="eyebrow">India / Wholesale sourcing</p>
+            <p className="eyebrow">{item === collections[0] ? "Wholesale sourcing" : <Link to="/furniture">Furniture &amp; Handicrafts</Link>}</p>
             <h1 className="display mt-5">{item.title}</h1>
             <p className="my-6 text-lg copy">{item.intro}</p>
-            <a href="#brief" className={accent + " inline-flex items-center gap-4 text-white px-6 py-3 rounded-md"}>Start an enquiry <ArrowDown size={18}/></a>
+            <a href="#brief" className="action inline-flex">Start an enquiry <ArrowDown size={18}/></a>
             <nav aria-label="Related collections" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
               {collections.filter(c => c !== item).map(c => <Link key={c.path} to={c.path} className="inline-flex gap-1 items-center underline underline-offset-4">{c.title}<ArrowUpRight size={16}/></Link>)}
             </nav>
@@ -125,7 +125,7 @@ export default function CollectionPage() {
         </section>
         <section className="my-12 lg:my-16 grid md:grid-cols-3 gap-7">
           {item.groups.map(([name, detail]) => <div key={name} className="border-t border-stone-300 pt-5">
-            <h2 className="font-serif text-2xl">{name}</h2><p className="mt-2 leading-7">{detail}</p>
+            <h2 className="font-semibold text-2xl">{name}</h2><p className="mt-2 leading-7">{detail}</p>
           </div>)}
         </section>
         <Enquiry key={item.path + search} collection={item} />

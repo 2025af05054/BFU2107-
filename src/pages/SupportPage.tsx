@@ -9,7 +9,7 @@ const topics = [...industries.map(i=>({title:i.title, id:i.image, example:i.summ
 
 export function EnquiryPage({support=false}:{support?:boolean}){
   const [query]=useSearchParams();
-  const [choice,setChoice]=useState(support?'support':query.get('line') || '');
+  const [choice,setChoice]=useState(support ? 'support' : query.get('line') === 'handicrafts' ? 'furniture' : query.get('line') || '');
   const topic=topics.find(i=>i.id===choice);
   return <section className="frame section-space">
     <p className="eyebrow">{support?'Contact':'Sourcing enquiry'}</p>
